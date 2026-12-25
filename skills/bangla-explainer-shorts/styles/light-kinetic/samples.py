@@ -173,7 +173,7 @@ def install():
     d = ImageDraw.Draw(img)
     for i, c in enumerate(((255, 95, 86), (255, 189, 46), (39, 201, 63))):
         d.ellipse((110 + i * 46, 772, 136 + i * 46, 798), fill=c)
-    text(img, 110, 920, '$ npx skills add argpt2523/', 46, 500, (236, 236, 240))
+    text(img, 110, 920, '$ npx skills add ashikurrahmanminha/', 46, 500, (236, 236, 240))
     text(img, 164, 996, 'bangla-explainer-shorts-skill', 46, 700, (110, 214, 196))
     d.rectangle((164, 1040, 190, 1092), fill=(236, 236, 240))
     return img

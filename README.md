@@ -25,20 +25,20 @@ All 652 sounds ship inside the skill, in `skills/bangla-explainer-shorts/assets/
 With the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add argpt2523/bangla-explainer-shorts-skill
+npx skills add ashikurrahmanminha/bangla-explainer-shorts-skill
 ```
 
 As a Claude Code plugin:
 
 ```bash
-claude plugin marketplace add argpt2523/bangla-explainer-shorts-skill
+claude plugin marketplace add ashikurrahmanminha/bangla-explainer-shorts-skill
 claude plugin install bangla-explainer-shorts@bangla-explainer-shorts
 ```
 
 By hand:
 
 ```bash
-git clone https://github.com/argpt2523/bangla-explainer-shorts-skill
+git clone https://github.com/ashikurrahmanminha/bangla-explainer-shorts-skill
 mkdir -p ~/.claude/skills
 cp -r bangla-explainer-shorts-skill/skills/bangla-explainer-shorts ~/.claude/skills/
 ```

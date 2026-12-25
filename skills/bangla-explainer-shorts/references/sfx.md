@@ -2,7 +2,8 @@
 
 Sounds: two CC0 sources, both installed by `engine/setup.sh` into `$VID_HOME/sfxwav/`:
 - SFX Kit by Wyzowl (320 files, synthesised by code): whooshes, swipes, risers, pops, clicks, keyboard, impacts.
-- Kenney Impact Sounds and RPG Audio (bundled in `assets/sfx/`): glass, material impacts, book pages, cloth, latches.
+- Four Kenney packs (bundled in `assets/sfx/`): Impact Sounds and RPG Audio (glass, material impacts, book pages, cloth,
+  latches), Interface Sounds and UI Audio (clicks, pops, success, errors, ticks).
 
 They are placed and mixed by the `real-sfx` skill by Clipwing (installed into `$VID_HOME/real-sfx/`; read its
 `SKILL.md`). Use both sources in a video. Do not reach for another library without asking.

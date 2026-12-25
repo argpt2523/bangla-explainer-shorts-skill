@@ -1,7 +1,7 @@
 {
   "name": "bangla-explainer-shorts",
   "description": "Agent skill for making Bangla explainer YouTube Shorts",
-  "owner": { "name": "argpt2523" },
+  "owner": { "name": "ashikurrahmanminha" },
   "plugins": [
     {
       "name": "bangla-explainer-shorts",
