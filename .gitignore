@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 *.wav
 *.mp4
+!skills/bangla-explainer-shorts/assets/sfx/**/*.wav

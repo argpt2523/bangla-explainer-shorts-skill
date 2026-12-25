@@ -8,5 +8,5 @@ cp "$K/example-window/words.json" "$VID_HOME/"; cp "$K/example-window/voice.srt"
 ffmpeg -nostdin -v error -y -f lavfi -i anullsrc=r=48000:cl=mono -t 70 "$VID_HOME/voice.wav"
 PYTHONPATH="$E" python3 "$E/palette.py" spruce=#2F7A66 rasp=#E0396B amber=#FFB01F sky=#2FB4D9 linen=#C9A36B --ink spruce --accent rasp --highlight amber
 bash "$E/build.sh"
-bash "$E/sfx.sh" || { test -f "$VID_HOME/sfx/film.mp4" && echo "sound check wants louder audio: expected with the silent placeholder voice"; }
+bash "$E/sfx.sh" || { test -f "$VID_HOME/sfx/film.mp4" || exit 1; echo "sound check wants louder audio: expected with the silent placeholder voice"; }
 echo "demo video: $VID_HOME/sfx/film.mp4"

@@ -22,7 +22,11 @@ For a tool, repo or product promo: large moving text, cards, an animated prompt 
 
 ## Sounds
 
-All 652 sounds ship inside the skill, in `skills/bangla-explainer-shorts/assets/sfx/`, all CC0: the 320 sounds of the [SFX Kit by Wyzowl](https://github.com/wyzowl/sfx-kit) (synthesised by code) and [Kenney](https://kenney.nl/assets)'s Impact Sounds, RPG Audio, Interface Sounds and UI Audio packs.
+Sound effects come only from six recorded or designed CC0 packs that ship inside the skill, in
+`skills/bangla-explainer-shorts/assets/sfx/` (387 files): [Kenney](https://kenney.nl/assets)'s Impact Sounds, RPG Audio,
+Interface Sounds and UI Audio, the [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) by
+artisticdude and [Keyboard Soundpack #1](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes)
+by Unicae Games. The skill never generates a sound, never downloads a substitute and stops on an unknown sound name.
 
 ## Install
 

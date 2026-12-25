@@ -30,7 +30,7 @@ def clusters(s):
 def key_events(s, start, cps):
     out, n = [], 0
     for c in clusters(s):
-        out.append((start + n / cps, 'keyboard-space-soft' if c == ' ' else ('keyboard-letter-soft', 'keyboard-letter-medium', 'keyboard-letter-firm')[len(out) % 3]))
+        out.append((start + n / cps, 'keypress-008' if c == ' ' else f'keypress-{len(out) % 32 + 1:03d}'))
         n += len(c)
     return out
 
@@ -56,8 +56,8 @@ def wrap(s, size, maxw):
     return lines
 
 
-EVENTS = (key_events(TYPED, T_TYPE, CPS1) + [(T_MENU, 'pop-medium-in'), (T_PICK, 'click-button-medium')]
-          + key_events(ASK, T_ASK, CPS2) + [(T_SEND, 'click-mouse-firm'), (T_SEND + 0.2, 'whoosh-fast-soft')])
+EVENTS = (key_events(TYPED, T_TYPE, CPS1) + [(T_MENU, 'drop_001'), (T_PICK, 'click1')]
+          + key_events(ASK, T_ASK, CPS2) + [(T_SEND, 'mouseclick1'), (T_SEND + 0.2, 'swish-2')])
 
 
 HEAD = True

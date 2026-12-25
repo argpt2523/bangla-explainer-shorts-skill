@@ -16,8 +16,8 @@ if [ ! -f "$H/real-sfx/scripts/mix.py" ]; then
   cp -r "$H/kit/clipwing/skills/real-sfx" "$H/real-sfx"
   rm -rf "$H/real-sfx/vendor/node_modules" "$H/real-sfx/evals" "$H/real-sfx/tests"
 fi
-# every sound ships inside the skill (assets/sfx/), converted to wav once
-find "$K/assets/sfx/fastmotion" -name "*.flac" | while read -r f; do o="$H/sfxwav/${f#"$K/assets/sfx/fastmotion/"}"; o="${o%.flac}.wav"; mkdir -p "$(dirname "$o")"; [ -f "$o" ] || ffmpeg -nostdin -v error -y -i "$f" "$o"; done
-for f in "$K"/assets/sfx/kenney-*/*.ogg; do o="$H/sfxwav/$(basename "$(dirname "$f")")/$(basename "${f%.ogg}").wav"; mkdir -p "$(dirname "$o")"; [ -f "$o" ] || ffmpeg -nostdin -v error -y -i "$f" "$o"; done
+# effects come only from the six packs in assets/sfx/, converted to wav once; nothing else is downloaded or generated
+rm -rf "$H/sfxwav"; mkdir -p "$H/sfxwav"
+find "$K/assets/sfx" \( -name "*.ogg" -o -name "*.wav" \) | while read -r f; do rel="${f#"$K/assets/sfx/"}"; o="$H/sfxwav/${rel%.*}.wav"; mkdir -p "$(dirname "$o")"; ffmpeg -nostdin -v error -y -i "$f" -ar 48000 "$o"; done
 (cd "$H/real-sfx" && python3 scripts/setup.py init --library main="$H/sfxwav" --index >/dev/null && python3 scripts/setup.py check | tail -5)
-echo "setup done: $H  ($(find "$H/sfxwav" -name "*.wav" | wc -l) CC0 sounds)"
+echo "setup done: $H  ($(find "$H/sfxwav" -name "*.wav" | wc -l) sounds from the six bundled packs)"

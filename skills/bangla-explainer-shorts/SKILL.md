@@ -6,6 +6,12 @@ license: MIT
 
 # Bangla explainer Shorts
 
+**Sound effects rule (both designs, no exceptions).** Effects come only from the six packs bundled in `assets/sfx/`:
+Kenney Impact Sounds, RPG Audio, Interface Sounds and UI Audio, artisticdude's Swishes Sound Pack and Unicae Games
+Keyboard Soundpack #1 (387 files). Never use a generic, synthesised, AI-generated or model-training stock sound, never
+make one with code, never download a substitute. The engines stop with an error on any other name. If a type you need
+is not in these packs, leave that moment silent, tell the user which type is missing and ask for another zip.
+
 ## First: which design?
 This skill has two designs. Before researching or writing anything, find out which one the user wants.
 - If they already named it ("explainer", "promo", "kinetic", "like the airplane window video"), do not ask.
@@ -53,7 +59,7 @@ Talk to the user in Bangla script (no Banglish) unless they write in another lan
 ### 2. Set up
 ```bash
 export VID_HOME=/tmp/vid          # a new folder per video
-bash <skill>/engine/setup.sh      # fonts, real-sfx (from Clipwing/skills, needs network once), 652 CC0 sounds bundled in assets/sfx/
+bash <skill>/engine/setup.sh      # fonts, real-sfx (from Clipwing/skills, needs network once), the six sound packs in assets/sfx/
 cp <voice>.wav $VID_HOME/voice.wav ; cp <subtitles>.srt $VID_HOME/voice.srt   # write SRT pasted in chat to this file
 ```
 Needs bash, git, python3, ffmpeg, and pip packages cairocffi, numpy, pillow (with raqm, for Bengali shaping).

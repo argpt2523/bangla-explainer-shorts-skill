@@ -72,8 +72,8 @@ def slide_art(im, d, x0, y0, x1, y1):
 
 
 s1 = scene(0, 3.85)
-add(s1, 0.0, 'pop', lambda im, d: slide_art(im, d, 160, 760, 920, 1400), 'whoosh-fast-medium', -7, False)
-add(s1, T(1, 0), 'pop', lambda im, d: disc(im, 880, 780, 96, 'claude', CLAY), 'pop-large-in', -7)
+add(s1, 0.0, 'pop', lambda im, d: slide_art(im, d, 160, 760, 920, 1400), 'swish-11', -7, False)
+add(s1, T(1, 0), 'pop', lambda im, d: disc(im, 880, 780, 96, 'claude', CLAY), 'maximize_003', -7)
 
 
 def play(im, d):
@@ -81,11 +81,11 @@ def play(im, d):
     d.polygon([(522, 1222), (522, 1298), (584, 1260)], fill=WHITE)
 
 
-add(s1, T(1, 2), 'pop', play, 'click-button-medium', -8, False)
-add(s1, T(1, 5), 'wipe', lambda im, d: d.line((170, 770, 910, 1390), fill=RED + (200,), width=14), 'swish-medium', -10, False)
-add(s1, T(1, 5) + .2, 'wipe', lambda im, d: d.line((170, 1390, 910, 770), fill=RED + (200,), width=14), 'swish-soft', -10, False)
+add(s1, T(1, 2), 'pop', play, 'click2', -8, False)
+add(s1, T(1, 5), 'wipe', lambda im, d: d.line((170, 770, 910, 1390), fill=RED + (200,), width=14), 'swish-12', -10, False)
+add(s1, T(1, 5) + .2, 'wipe', lambda im, d: d.line((170, 1390, 910, 770), fill=RED + (200,), width=14), 'swish-13', -10, False)
 add(s1, T(1, 8) - .05, 'down', lambda im, d: pill(im, 540, 1090, 'স্লপি!', 150, RED, padx=70), 'impactSoft_heavy_001', -6)
-cue(T(1, 8), 'foley-glass-touch', -10)
+cue(T(1, 8), 'glass_002', -10)
 
 # ---------- 2 same slide, same sound
 s2 = scene(3.85, 8.9)
@@ -102,10 +102,10 @@ def flat(im, d):
         d.line((x, 1270 - h, x, 1270 + h), fill=FAINT, width=12)
 
 
-add(s2, T(2, 5), 'rise', flat, 'whoosh-medium-soft', -10, False)
+add(s2, T(2, 5), 'rise', flat, 'swish-3', -10, False)
 for k in range(3):
-    cue(T(2, 6) + k * .2, 'tone-step-1', -13)
-add(s2, T(2, 10), 'pop', lambda im, d: pill(im, 540, 1490, 'AI দিয়ে বানানো', 56, INK), 'click-snap-firm', -6)
+    cue(T(2, 6) + k * .2, 'tick_001', -13)
+add(s2, T(2, 10), 'pop', lambda im, d: pill(im, 540, 1490, 'AI দিয়ে বানানো', 56, INK), 'switch12', -6)
 
 
 def crack(im, d, t):
@@ -129,9 +129,9 @@ def stem(im, d, t):
 
 
 s3.back.append(lambda im, d, lt: stem(im, d, lt + s3.t0))
-add(s3, T(3, 0), 'rise', lambda im, d: disc(im, 540, 1530, 200, 'github', INK, 0.62), 'whoosh-medium-medium', -8, False)
-add(s3, T(3, 4), 'down', lambda im, d: disc(im, 540, 1050, 150, 'claude', CLAY), 'pop-large-in', -6)
-cue(T(3, 3), 'riser-1s-soft', -12)
+add(s3, T(3, 0), 'rise', lambda im, d: disc(im, 540, 1530, 200, 'github', INK, 0.62), 'swish-3', -8, False)
+add(s3, T(3, 4), 'down', lambda im, d: disc(im, 540, 1050, 150, 'claude', CLAY), 'maximize_006', -6)
+cue(T(3, 3), 'maximize_009', -12)
 
 
 def tracked(im, t, s, y, size, at):
@@ -148,8 +148,8 @@ def tracked(im, t, s, y, size, at):
 
 
 live(s3, lambda im, d, t: (tracked(im, t, 'Bangla Explainer', 680, 104, T(3, 5)), tracked(im, t, 'Shorts', 815, 132, T(3, 5) + .35)))
-cue(T(3, 5), 'swish-hard', -8)
-cue(T(3, 7), 'cinematic-drum-big', -9)
+cue(T(3, 5), 'swish-12', -8)
+cue(T(3, 7), 'impactPunch_heavy_000', -9)
 
 # ---------- 4 prompt box
 S4 = 12.95
@@ -163,11 +163,11 @@ pb.T_ASK, pb.CPS2 = T(4, 7) - S4 + .02, 29
 pb.T_SEND = T(4, 11) - S4 + .18
 typekeys(pb.TYPED, S4 + pb.T_TYPE, pb.CPS1)
 typekeys(pb.ASK, S4 + pb.T_ASK, pb.CPS2)
-cue(S4 + .1, 'whoosh-fast-soft', -9)
-cue(S4 + pb.T_MENU, 'pop-medium-in', -8)
+cue(S4 + .1, 'swish-11', -9)
+cue(S4 + pb.T_MENU, 'drop_002', -8)
 cue(S4 + pb.T_PICK, 'metalClick', -5)
-cue(S4 + pb.T_SEND, 'click-mouse-firm', -2)
-cue(S4 + pb.T_SEND + .12, 'zip-out-medium', -10)
+cue(S4 + pb.T_SEND, 'mouseclick1', -2)
+cue(S4 + pb.T_SEND + .12, 'minimize_006', -10)
 
 # ---------- 5 research
 s5 = scene(17.4, 20.6)
@@ -178,7 +178,7 @@ def searchbar(im, d):
     glyph(ImageDraw.Draw(im), 'search', 180, 715, 62)
 
 
-add(s5, 17.4, 'rise', searchbar, 'whoosh-fast-soft', -10, False)
+add(s5, 17.4, 'rise', searchbar, 'swish-2', -10, False)
 Q = 'আকাশ নীল কেন হয়'
 live(s5, lambda im, d, t: text(im, 250, 732, pb.typed(Q, t, 17.55, 32), 48, 600))
 typekeys(Q[:12], 17.55, 32)
@@ -203,8 +203,8 @@ def sheet(im, d):
 add(s5, T(5, 4) - .1, 'rise', sheet, 'bookOpen', -5, False)
 LINES = ('আকাশ নীল কেন?', 'সূর্যের আলোয় অনেক রং।', 'বাতাস আলোকে ছড়ায়।', 'নীল আলো ছড়ায় বেশি।', 'সোর্স: ৩টা')
 for k in range(5):
-    add(s5, T(5, 4) + .1 + k * .13, 'wipe', lambda im, d, k=k: text(im, 220, 1330 + k * 62, LINES[k], 40, 700 if k == 0 else 500, INK if k < 4 else SOFT), 'keyboard-letter-soft', -12, False)
-add(s5, T(5, 6), 'pop', lambda im, d: glyph(d, 'check', 920, 1170, 130, GREEN), 'notification-success-clear', -9)
+    add(s5, T(5, 4) + .1 + k * .13, 'wipe', lambda im, d, k=k: text(im, 220, 1330 + k * 62, LINES[k], 40, 700 if k == 0 else 500, INK if k < 4 else SOFT), 'keypress-001', -12, False)
+add(s5, T(5, 6), 'pop', lambda im, d: glyph(d, 'check', 920, 1170, 130, GREEN), 'confirmation_001', -9)
 
 # ---------- 6 gemini
 s6 = scene(20.6, 27.95)
@@ -221,8 +221,8 @@ def gem(im, d):
     text(im, 830, 1022, 'Generate', 36, 700, WHITE, 'm')
 
 
-add(s6, 20.62, 'rise', gem, 'whoosh-medium-soft', -9, False)
-add(s6, T(6, 4), 'pop', lambda im, d: pill(im, 870, 720, 'ফ্রি', 70, GREEN), 'pop-large-bubble', -7)
+add(s6, 20.62, 'rise', gem, 'swish-4', -9, False)
+add(s6, T(6, 4), 'pop', lambda im, d: pill(im, 870, 720, 'ফ্রি', 70, GREEN), 'confirmation_003', -7)
 
 
 def wavefile(im, x, y, p=1.0):
@@ -235,7 +235,7 @@ def wavefile(im, x, y, p=1.0):
         d.line((x + 44 + k * 10.7, y + 135 - h, x + 44 + k * 10.7, y + 135 + h), fill=col, width=6)
 
 
-cue(T(6, 6) - .1, 'click-mouse-medium', -3)
+cue(T(6, 6) - .1, 'mouserelease1', -3)
 
 
 def wav_move(im, d, t):
@@ -251,7 +251,7 @@ def wav_move(im, d, t):
 
 live(s6, wav_move)
 cue(T(6, 7), 'bookPlace1', -5)
-cue(T(6, 11), 'swipe-slow-soft', -8)
+cue(T(6, 11), 'swish-1', -8)
 cue(T(6, 14), 'bookPlace2', -6)
 
 
@@ -271,7 +271,7 @@ def srt_card(im, d, t):
 
 
 live(s6, srt_card)
-cue(T(6, 15) - .15, 'pop-medium-bubble', -6)
+cue(T(6, 15) - .15, 'maximize_008', -6)
 typekeys('ক্লড দিয়ে ভিডিও', T(6, 16), 40)
 typekeys('সেই একই স্লাইড', T(6, 16) + .45, 40)
 live(s6, lambda im, d, t: mac_click(im, t, T(6, 5) - .25, T(6, 6) - .1, (500, 1500), (840, 1000)) if t < T(6, 9) + .4 else None)
@@ -285,7 +285,7 @@ for i, (n, k, x) in enumerate((('voice.wav', 'wave', 100), ('voice.srt', 'cc', 5
         glyph(ImageDraw.Draw(im), k, x + 80, 705, 74)
         text(im, x + 150, 722, n, 44, 700)
     add(s7a, T(7, 0) + i * .2, 'down', f, 'bookPlace%d' % (i + 2), -5)
-card_add(s7a, T(7, 2), 'rise', (50, 880, 1030, 1600), 'whoosh-medium-soft', -9, fl=False)
+card_add(s7a, T(7, 2), 'rise', (50, 880, 1030, 1600), 'swish-3', -9, fl=False)
 TRACKS = (('সিন', INK, ((0, .24), (.25, .22), (.48, .3), (.79, .21))), ('ক্যাপশন', BLUE, ((.02, .12), (.16, .18), (.36, .1), (.5, .2), (.74, .16))),
           ('ভয়েস', GREEN, ((0, 1),)), ('ইফেক্টস', CLAY, ((.0, .05), (.25, .06), (.41, .04), (.48, .07), (.66, .04), (.79, .08))))
 for i, (name, col, clips) in enumerate(TRACKS):
@@ -299,7 +299,7 @@ for i, (name, col, clips) in enumerate(TRACKS):
                 for k in range(70):
                     h = 6 + 36 * abs(math.sin(k * 1.3) * math.sin(k * .23 + 1))
                     d.line((x0 + 14 + k * 9.8, y + 54 - h, x0 + 14 + k * 9.8, y + 54 + h), fill=WHITE, width=4)
-        add(s7a, T(7, 2) + .2 + j * .28 + i * .07, 'wipe', clip, ('click-clip-soft' if i == 0 else 'click-tap-soft' if i == 1 else None), -10, False)
+        add(s7a, T(7, 2) + .2 + j * .28 + i * .07, 'wipe', clip, ('switch1' if i == 0 else 'click_002' if i == 1 else None), -10, False)
 
 
 def head(im, d, t):
@@ -310,10 +310,10 @@ def head(im, d, t):
 
 
 live(s7a, head)
-cue(T(7, 2) + .2, 'data-progress-long', -15)
+cue(T(7, 2) + .2, 'scroll_003', -15)
 
 s7b = scene(31.45, 34.35)
-card_add(s7b, 31.47, 'pop', (90, 640, 990, 1120), 'whoosh-fast-soft', -9, fl=False)
+card_add(s7b, 31.47, 'pop', (90, 640, 990, 1120), 'swish-11', -9, fl=False)
 CAP = [('ওয়ার্ড', T(7, 9)), ('বাই', T(7, 10)), ('ওয়ার্ড', T(7, 11)), ('ক্যাপশন', T(7, 12))]
 
 
@@ -337,7 +337,7 @@ def cap(im, d, t):
 
 live(s7b, cap)
 for _, at in CAP:
-    cue(at, 'pop-small-in', -5)
+    cue(at, 'pluck_001', -5)
 
 
 def quiz(im, d, t):
@@ -354,7 +354,7 @@ def quiz(im, d, t):
 
 
 live(s7b, quiz)
-cue(T(7, 13) - .05, 'sting-playful-short', -12)
+cue(T(7, 13) - .05, 'pluck_002', -12)
 
 
 def ring(im, d, t):
@@ -367,7 +367,7 @@ def ring(im, d, t):
 
 live(s7b, ring)
 for k in range(3):
-    cue(T(7, 13) + k * .18, 'data-tick', -5)
+    cue(T(7, 13) + k * .18, 'tick_001', -5)
 
 # ---------- 8 sound
 s8 = scene(34.35, 39.8)
@@ -392,13 +392,13 @@ def beeps(im, d, t):
 
 live(s8, beeps)
 for i in range(6):
-    cue(34.55 + i * .12, 'tone-step-3', -13)
-cue(T(8, 4), 'notification-error-soft', -7)
-cue(T(8, 5) - .33, 'whoosh-fast-medium', -8)
-ROWS = (('সিন চেঞ্জ', 'whoosh-medium-medium', 'whoosh', .03, .22), ('কার্ড আসা', 'pop-large-in', 'pop', .2, .14), ('কাচ ভাঙা', 'impactGlass_medium_000', 'glass', .4, .22),
-        ('টাইপ করা', 'keyboard-typing-quick-short', 'keyboard', .55, .28), ('ক্লিক', 'click-mouse-firm', 'click', .82, .14))
+    cue(34.55 + i * .12, 'tick_002', -13)
+cue(T(8, 4), 'error_004', -7)
+cue(T(8, 5) - .33, 'swish-2', -8)
+ROWS = (('সিন চেঞ্জ', 'swish-4', 'whoosh', .03, .22), ('কার্ড আসা', 'maximize_003', 'pop', .2, .14), ('কাচ ভাঙা', 'impactGlass_medium_000', 'glass', .4, .22),
+        ('টাইপ করা', 'keypress-015', 'keyboard', .55, .28), ('ক্লিক', 'mouseclick1', 'click', .82, .14))
 P0, P1 = T(8, 6) - .05, 39.65
-card_add(s8, T(8, 5), 'rise', (50, 640, 1030, 1420), 'whoosh-medium-soft', -10, fl=False)
+card_add(s8, T(8, 5), 'rise', (50, 640, 1030, 1420), 'swish-4', -10, fl=False)
 
 
 def lanes(im, d, t):
@@ -531,13 +531,13 @@ def showcase(t):
 
 
 for k in range(5):
-    cue(39.8 + k * .46, ('swipe-fast-soft', 'swipe-medium-soft', 'swipe-fast-firm', 'swipe-medium-firm', 'swipe-fast-soft')[k], -9)
+    cue(39.8 + k * .46, ('swish-1', 'swish-5', 'swish-1', 'swish-5', 'swish-5')[k], -9)
 cue(B1, 'impactGlass_light_000', -12)
-cue(B1, 'move-zoom-in', -8)
+cue(B1, 'maximize_007', -8)
 cue(B2, 'impactWood_heavy_000', -6)
-cue(B2, 'move-zoom-out', -9)
+cue(B2, 'minimize_005', -9)
 for i in range(16):
-    cue(WALL + i * .045, ('pop-small-in', 'pop-small-bubble', 'click-tap-firm')[i % 3], -11)
+    cue(WALL + i * .045, ('drop_004', 'select_005', 'select_003')[i % 3], -11)
 
 # ---------- 10 call to action
 SHOT = H_ + '/github.png'  # your own screenshot of the product page; a blank page stands in without one
@@ -566,17 +566,17 @@ def url_pill(im, d):
 
 
 s10a = scene(C0_, C1_)
-add(s10a, C0_ + .05, 'rise', browser, 'whoosh-medium-medium', -8, False)
-add(s10a, T(10, 1) - .1, 'pop', lambda im, d: pill(im, 830, 1620, 'ফ্রি', 90, GREEN, padx=60), 'cinematic-drum-big', -12)
+add(s10a, C0_ + .05, 'rise', browser, 'swish-3', -8, False)
+add(s10a, T(10, 1) - .1, 'pop', lambda im, d: pill(im, 830, 1620, 'ফ্রি', 90, GREEN, padx=60), 'impactPunch_heavy_000', -12)
 if os.environ.get('PROMO_URL'):
-    add(s10a, C0_ + .25, 'rise', url_pill, 'pop-medium-in', -10, False)
+    add(s10a, C0_ + .25, 'rise', url_pill, 'drop_003', -10, False)
 live(s10a, lambda im, d, t: mac_click(im, t, T(10, 2) - .1, T(10, 3), (920, 1700), (868, 930)))
-cue(T(10, 3), 'click-mouse-firm', -3)
+cue(T(10, 3), 'mouseclick1', -3)
 
 s10 = scene(C1_, DUR)
 TYPE_AT = T(10, 8) - .1
 CLICK = T(10, 8) + .55
-card_add(s10, T(10, 4) - .15, 'rise', (70, 620, 1010, 1560), 'whoosh-fast-soft', -9, fl=False)
+card_add(s10, T(10, 4) - .15, 'rise', (70, 620, 1010, 1560), 'swish-2', -9, fl=False)
 
 
 IG_BLUE, IG_GREY = (0, 149, 246), (115, 115, 120)
@@ -676,11 +676,11 @@ def comment(im, d, t):
 
 
 live(s10, comment)
-for i, k in enumerate(('keyboard-letter-firm', 'keyboard-letter-medium', 'keyboard-letter-soft', 'keyboard-letter-medium')):
+for i, k in enumerate(('keypress-001', 'keypress-001', 'keypress-002', 'keypress-002')):
     cue(TYPE_AT + (i + 1) / 9, k, -4)
-cue(CLICK, 'click-mouse-firm', -2)
-cue(CLICK + .1, 'pop-large-in', -7)
-cue(T(10, 10) - .05, 'notification-success-chime', -9)
+cue(CLICK, 'mouseclick1', -2)
+cue(CLICK + .1, 'maximize_006', -7)
+cue(T(10, 10) - .05, 'confirmation_002', -9)
 live(s10, lambda im, d, t: mac_click(im, t, TYPE_AT + .15, CLICK, (640, 1720), (920, 1476)) if t < CLICK + .7 else None)
 
 # ---------- kinetic text
@@ -732,7 +732,7 @@ def kinetic(img, t):
 SECTIONS = [(0, s1), (3.85, s2), (8.9, s3), (12.95, 'pb'), (17.4, s5), (20.6, s6), (27.95, s7a), (31.45, s7b), (34.35, s8), (39.8, 'show'), (C0_, s10a), (C1_, s10)]
 TRANS = ['flash', 'push', 'flash', 'push', 'flash', 'push', 'flash', 'push', 'flash', 'flash', 'push']
 for i, ((st, _), kind) in enumerate(zip(SECTIONS[1:], TRANS)):
-    cue(st - .16, ('whoosh-fast-soft', 'swipe-medium-soft', 'reverse-whoosh-short-soft', 'whoosh-medium-soft', 'swish-medium')[i % 5] if kind == 'push' else ('reverse-whoosh-short-soft', 'shimmer-short-soft', 'whoosh-fast-medium')[i % 3], -10)
+    cue(st - .16, ('swish-11', 'swish-6', 'swish-8', 'swish-3', 'swish-13')[i % 5] if kind == 'push' else ('swish-3', 'glass_006', 'swish-11')[i % 3], -10)
 
 
 DY = {3: 160, 5: 80, 7: 150, 8: 120}
@@ -785,29 +785,6 @@ def frame(t):
 
 
 # ---------- clicks, pops and alerts come from the Kenney Interface Sounds and UI Audio packs
-SWAP = {
-    'click-mouse-firm': ('mouseclick1',), 'click-mouse-medium': ('mouserelease1',), 'metalClick': ('switch_004', 'metalClick'),
-    'click-clip-soft': ('switch1', 'switch2', 'switch3'), 'click-tap-soft': ('click_002', 'click_003', 'click_004'), 'click-tap-firm': ('select_002', 'select_003'),
-    'click-snap-firm': ('switch4',), 'click-button-medium': ('click1', 'click2'),
-    'pop-large-in': ('maximize_003', 'maximize_006'), 'pop-medium-in': ('drop_001', 'drop_002', 'drop_003'), 'pop-small-in': ('pluck_001', 'drop_004'),
-    'pop-small-bubble': ('pluck_002', 'select_005'), 'pop-medium-bubble': ('maximize_008',), 'pop-large-bubble': ('confirmation_003',),
-    'notification-success-clear': ('confirmation_001',), 'notification-success-chime': ('confirmation_002',), 'notification-error-soft': ('error_004',),
-    'data-tick': ('tick_001', 'tick_002'), 'foley-glass-touch': ('glass_002',), 'data-progress-long': ('scroll_003',), 'data-progress-short': ('scroll_001',),
-    'bookFlip1': ('open_001', 'bookFlip1'), 'bookFlip2': ('rollover2', 'bookFlip2'), 'bookFlip3': ('rollover4', 'bookFlip3'),
-}
-
-
-def remap(cues):
-    used, out = {}, []
-    for at, name, gain in cues:
-        if name in SWAP:
-            k = used.get(name, 0)
-            used[name] = k + 1
-            name = SWAP[name][k % len(SWAP[name])]
-        out.append((at, name, gain))
-    return out
-
-
 if __name__ == '__main__':
     mode = sys.argv[1]
     if mode == 'still':
@@ -825,6 +802,5 @@ if __name__ == '__main__':
         if p.wait():
             raise SystemExit('ffmpeg failed')
     elif mode == 'sfx':
-        CUES[:] = remap(CUES)
         sound.mix(CUES, DUR, H_ + '/sfxwav', H_ + '/sfx/sfx.wav')
         print(len(CUES), 'cues', len({c[1] for c in CUES}), 'sounds')

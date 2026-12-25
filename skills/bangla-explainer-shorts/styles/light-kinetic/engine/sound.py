@@ -8,10 +8,13 @@ def mix(cues, dur, sfx_dir, out):
     lib = {os.path.splitext(f)[0]: os.path.join(r, f) for r, _, fs in os.walk(sfx_dir) for f in fs if f.endswith('.wav')}
     track = np.zeros((int(dur * sr) + sr, 2), np.float32)
     rnd = random.Random(1)
+    unknown = sorted({c[1] for c in cues if c[1] not in lib})
+    if unknown:
+        raise SystemExit(f"not in the six bundled packs: {', '.join(unknown)}. Use a file name from {sfx_dir}, or ask the user for another zip.")
     for at, name, gain in cues:
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', lib[name], '-f', 'f32le', '-ac', '2', '-ar', str(sr), '-'], capture_output=True, check=True).stdout
         a = np.frombuffer(raw, np.float32).reshape(-1, 2)
-        if name.startswith('keyboard'):
+        if name.startswith('keypress'):
             rate = rnd.uniform(.94, 1.07)
             idx = np.arange(0, len(a) - 1, rate)
             a = np.stack([np.interp(idx, np.arange(len(a)), a[:, c]) for c in (0, 1)], 1)

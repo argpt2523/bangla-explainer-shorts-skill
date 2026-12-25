@@ -229,7 +229,7 @@ def _mac_cursor():
 
 
 def mac_click(img, t, start, at, frm, to):
-    """macOS arrow cursor glides from frm to to between start and at, then clicks. Cue 'click-mouse-firm' at `at`."""
+    """macOS arrow cursor glides from frm to to between start and at, then clicks. Cue 'mouseclick1' at `at`."""
     if t < start:
         return
     u = clamp((t - start) / max(0.01, at - start - 0.08))
