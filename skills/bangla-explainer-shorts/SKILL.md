@@ -1,6 +1,6 @@
 ---
 name: bangla-explainer-shorts
-description: Make a Bangla explainer YouTube Short (9:16, 2D flat motion graphics, word-highlight captions, quiz beat, real recorded SFX) in one consistent, tested style. Use whenever the user gives a video topic or asks for a short, explainer video, reel, "ভিডিও বানান", "শর্ট ভিডিও", "স্ক্রিপ্ট দিন", or sends a voice .wav and SRT for such a video, even if they do not name this skill.
+description: Make a Bangla explainer YouTube Short (9:16, 2D flat motion graphics, word-highlight captions, quiz beat, CC0 sound design) in one consistent, tested style. Use whenever the user gives a video topic or asks for a short, explainer video, reel, "ভিডিও বানান", "শর্ট ভিডিও", "স্ক্রিপ্ট দিন", or sends a voice .wav and SRT for such a video, even if they do not name this skill.
 license: MIT
 ---
 
@@ -30,6 +30,9 @@ Talk to the user in Bangla script (no Banglish) unless they write in another lan
 - Write the script in the format of `references/script-format.md`: title line, then Gemini TTS blocks with a
   `STYLE:` (English) and `TEXT:` (Bangla) each. Send it in one code block so it can be copied, list sources under it,
   and ask for the .wav and SRT.
+- Tell the user how to get both files with Gemini: make each block in Google AI Studio's speech generator (free of
+  charge on the free tier, downloads as .wav), then upload the .wav to Gemini and ask for an SRT file. Gemini's
+  timestamps can drift, so step 4 checks them.
 - Do not build anything until the .wav and SRT arrive.
 
 ### 2. Set up
@@ -88,6 +91,11 @@ full-size frames of the hook, the quiz, each transition midpoint and the ending.
 Fix and re-render until clean. Then send the MP4 with 2 or 3 short Bangla lines: length, anything you changed, and that
 you checked frames and sound levels but **cannot hear**, so they should listen once on headphones before uploading.
 After delivery add the new palette to `references/used-palettes.md` or project memory.
+
+## Second style: light kinetic
+For a promo, a tool demo or a "type this and get that" video, read `styles/light-kinetic/STYLE.md`: light background,
+word-by-word kinetic text without a caption pill, slide-like cards and an animated prompt box with skill selection.
+The explainer style above stays the default.
 
 ## Fixed design spec (measured in the engine; logical 720x1280, output x1.5)
 

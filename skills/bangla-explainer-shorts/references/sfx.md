@@ -1,8 +1,11 @@
 # Sound design
 
-Sounds: only real recordings from the CC0 "SFX Kit by Wyzowl" (320 files, installed by `engine/setup.sh`), placed and
-mixed by the `real-sfx` skill by Clipwing (installed by `engine/setup.sh` into `$VID_HOME/real-sfx/`; read its `SKILL.md`). Never synthesize, never reach for another
-library without asking.
+Sounds: two CC0 sources, both installed by `engine/setup.sh` into `$VID_HOME/sfxwav/`:
+- SFX Kit by Wyzowl (320 files, synthesised by code): whooshes, swipes, risers, pops, clicks, keyboard, impacts.
+- Kenney Impact Sounds and RPG Audio (bundled in `assets/sfx/`): glass, material impacts, book pages, cloth, latches.
+
+They are placed and mixed by the `real-sfx` skill by Clipwing (installed into `$VID_HOME/real-sfx/`; read its
+`SKILL.md`). Use both sources in a video. Do not reach for another library without asking.
 
 ## cues_src.py
 ```python
@@ -24,8 +27,8 @@ Names are the file names in `$VID_HOME/sfxwav/` without `.wav`. Look there befor
 | countdown ৩ ২ ১ | tone-step-1, tone-step-3, tone-step-5, with time-clock-fast under it |
 | right / wrong | notification-success-* / notification-error-*, -failure-* |
 | number counting | data-countup-*, data-number-land |
-| crack, break, spark | click-snap-*, impact-medium-* (high-passed automatically), foley-glass-* |
-| paper, card, packet, wood | foley-* of that material |
+| crack, break, spark | impactGlass_* for breaking glass; click-snap-*, impact-medium-* (high-passed automatically) |
+| paper, card, packet, wood | foley-* of that material; bookFlip*, bookOpen, cloth*, impactWood_* |
 | water | props-splash, props-drip |
 | rising tension / letting down | riser-*, faller-*, transform-* |
 

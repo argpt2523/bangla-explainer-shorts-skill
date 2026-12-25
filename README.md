@@ -1,10 +1,20 @@
 # Bangla Explainer Shorts: an Agent Skill for Bengali YouTube Shorts
 
-Turn a topic into a **Bangla (Bengali) explainer video for YouTube Shorts**, Reels or TikTok with Claude Code or another coding agent that reads [Agent Skills](https://agentskills.io): a researched script, 2D motion graphics, word-by-word highlighted Bengali captions, a quiz beat and real recorded sound effects, rendered to a 1080x1920, 30 fps MP4.
+Turn a topic into a **Bangla (Bengali) explainer video for YouTube Shorts**, Reels or TikTok with Claude Code or another coding agent that reads [Agent Skills](https://agentskills.io): a researched script, 2D motion graphics, word-by-word highlighted Bengali captions, a quiz beat and CC0 sound effects chosen scene by scene, rendered to a 1080x1920, 30 fps MP4.
 
 ![Five frames from videos made with this skill: a hook, a quiz countdown, a cutaway diagram, a step list and a big Bengali number](docs/preview.jpg)
 
 **বাংলায়:** বিষয় বললে এজেন্ট রিসার্চ করে স্ক্রিপ্ট লেখে। আপনি সেই স্ক্রিপ্টের ভয়েস (.wav) আর সাবটাইটেল (.srt) দিলে সে অ্যানিমেশন, শব্দে শব্দে হাইলাইট হওয়া বাংলা ক্যাপশন আর সাউন্ড ইফেক্টসহ ভিডিও বানিয়ে দেয়।
+
+## Light kinetic style: sample frames
+
+For promos and tool demos the skill also carries a light, slide-like style with an animated prompt box. These are stills drawn by the code in [`styles/light-kinetic/`](skills/bangla-explainer-shorts/styles/light-kinetic/), not frames from published videos.
+
+![Sample frames: hook, shattered slide, icon ring, prompt box with the skill selected, script card, sound cues, comment call](docs/samples.jpg)
+
+## Sounds
+
+`engine/setup.sh` installs two CC0 sources: the 320 sounds of the [SFX Kit by Wyzowl](https://github.com/wyzowl/sfx-kit) (synthesised by code) and [Kenney](https://kenney.nl/assets)'s Impact Sounds and RPG Audio packs, bundled in `skills/bangla-explainer-shorts/assets/sfx/`.
 
 ## Install
 
@@ -44,7 +54,7 @@ Ask your agent, for example:
 > বিমানের জানালা গোল কেন, এটা নিয়ে একটা শর্ট ভিডিও বানান
 
 1. The agent researches the topic and writes a script with sources, in blocks you can paste into a text-to-speech tool such as Gemini TTS.
-2. You send back the voice (`.wav`) and subtitles (`.srt`).
+2. You send back the voice (`.wav`) and subtitles (`.srt`). Both can be made with Gemini: generate the voice in [Google AI Studio](https://aistudio.google.com/) (free of charge on the free tier; free-tier input is used to improve Google's products), then upload the `.wav` to Gemini and ask for an SRT file. Timestamps can drift a little; the skill checks them against the voice.
 3. The agent draws new scenes for the topic, times them to the voice, renders, adds sound effects, reviews the frames and gives you the MP4.
 
 ## Check your install
@@ -73,4 +83,4 @@ Issues and pull requests are welcome.
 
 ## License
 
-MIT for this repository's own files. Fonts, the palette skill, the sound skill and the sounds have their own terms: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT for this repository's own files. Fonts, marks, the palette skill, the sound skill and the sounds have their own terms: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
