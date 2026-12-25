@@ -12,6 +12,6 @@ def write(dur):
     for t,name,g,ex in sorted(C,key=lambda c:c[0]):
         ex=dict(ex)
         if name.startswith('impact') and '_heavy' in name: ex['highpass']=max(ex.get('highpass',0),220)
-        c={'t':min(t,dur-0.2),'label':name,'id':ID[name],'gain_db':g+5}; c.update(ex); cues.append(c)
+        c={'t':min(t,dur-0.2),'label':name,'id':ID[name],'gain_db':g+8}; c.update(ex); cues.append(c)
     json.dump({'video':HOME+'/sfx/voice_only.mp4','keep_audio':'yes','cues':cues},open(HOME+'/sfx/cues.json','w'),indent=1)
     print(len(cues),'cues,',len({c['label'] for c in cues}),'distinct')

@@ -38,5 +38,5 @@ Names are the file names in `$VID_HOME/sfxwav/` without `.wav`. Look there befor
 Not in these packs: long risers, long whooshes, water, musical stings. Leave those moments silent or ask for a zip.
 
 Rules of thumb from the delivered videos: 60 to 90 cues per video, mostly different files, gains written -3 to -19
-(the helper adds +5), one sound per visible event, nothing loud on a spoken word. `engine/sfx.sh` prints the critique;
+(the helper adds +8), one sound per visible event, nothing loud on a spoken word. `engine/sfx.sh` prints the critique;
 drop or lower what it flags until PASS.
