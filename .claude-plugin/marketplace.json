@@ -1,0 +1,12 @@
+{
+  "name": "bangla-explainer-shorts",
+  "description": "Agent skill for making Bangla explainer YouTube Shorts",
+  "owner": { "name": "argpt2523" },
+  "plugins": [
+    {
+      "name": "bangla-explainer-shorts",
+      "source": "./",
+      "description": "Make Bangla (Bengali) explainer YouTube Shorts: researched script, 2D motion graphics, word-highlight captions, real recorded sound effects"
+    }
+  ]
+}

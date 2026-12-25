@@ -1,0 +1,76 @@
+# Bangla Explainer Shorts: an Agent Skill for Bengali YouTube Shorts
+
+Turn a topic into a **Bangla (Bengali) explainer video for YouTube Shorts**, Reels or TikTok with Claude Code or another coding agent that reads [Agent Skills](https://agentskills.io): a researched script, 2D motion graphics, word-by-word highlighted Bengali captions, a quiz beat and real recorded sound effects, rendered to a 1080x1920, 30 fps MP4.
+
+![Five frames from videos made with this skill: a hook, a quiz countdown, a cutaway diagram, a step list and a big Bengali number](docs/preview.jpg)
+
+**বাংলায়:** বিষয় বললে এজেন্ট রিসার্চ করে স্ক্রিপ্ট লেখে। আপনি সেই স্ক্রিপ্টের ভয়েস (.wav) আর সাবটাইটেল (.srt) দিলে সে অ্যানিমেশন, শব্দে শব্দে হাইলাইট হওয়া বাংলা ক্যাপশন আর সাউন্ড ইফেক্টসহ ভিডিও বানিয়ে দেয়।
+
+## Install
+
+With the [skills CLI](https://github.com/vercel-labs/skills):
+
+```bash
+npx skills add argpt2523/bangla-explainer-shorts-skill
+```
+
+As a Claude Code plugin:
+
+```bash
+claude plugin marketplace add argpt2523/bangla-explainer-shorts-skill
+claude plugin install bangla-explainer-shorts@bangla-explainer-shorts
+```
+
+By hand:
+
+```bash
+git clone https://github.com/argpt2523/bangla-explainer-shorts-skill
+mkdir -p ~/.claude/skills
+cp -r bangla-explainer-shorts-skill/skills/bangla-explainer-shorts ~/.claude/skills/
+```
+
+## Requirements
+
+- bash, git, Python 3, FFmpeg, Node.js with npm
+- Python packages: `pip install cairocffi numpy pillow` (Pillow needs raqm support, which shapes Bengali text correctly)
+- A network connection on the first run, to download the sound skill and the sound kit
+
+Tested on Linux. macOS and Windows have not been tested.
+
+## Use
+
+Ask your agent, for example:
+
+> বিমানের জানালা গোল কেন, এটা নিয়ে একটা শর্ট ভিডিও বানান
+
+1. The agent researches the topic and writes a script with sources, in blocks you can paste into a text-to-speech tool such as Gemini TTS.
+2. You send back the voice (`.wav`) and subtitles (`.srt`).
+3. The agent draws new scenes for the topic, times them to the voice, renders, adds sound effects, reviews the frames and gives you the MP4.
+
+## Check your install
+
+This builds the example video with a silent placeholder voice:
+
+```bash
+bash skills/bangla-explainer-shorts/engine/demo.sh
+```
+
+The video is written to `/tmp/vid-demo/sfx/film.mp4`. With no voice, the sound check reports loudness below target; with a real voice track that goes away.
+
+## What is inside
+
+| Path | What it holds |
+|---|---|
+| `skills/bangla-explainer-shorts/SKILL.md` | the workflow and the fixed design spec |
+| `.../engine/` | renderer, word timing, palette, sound mix and review scripts |
+| `.../example-window/` | one complete video as code: "Why are airplane windows round?" |
+| `.../references/` | style rules, script format, scene patterns, sound design |
+| `.../assets/` | reference frames and Bengali fonts |
+
+## Contributing
+
+Issues and pull requests are welcome.
+
+## License
+
+MIT for this repository's own files. Fonts, the palette skill, the sound skill and the sounds have their own terms: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

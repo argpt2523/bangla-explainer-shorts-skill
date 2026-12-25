@@ -1,0 +1,37 @@
+টাইটেল: বিমানের জানালা গোল কেন?
+
+[ব্লক ১]
+STYLE: Bengali (Bangladesh) young YouTube storyteller, brisk pace, no long pauses. Curious, teasing.
+TEXT: বিমানে আপনার পাশের জানালাটা যদি চৌকো হতো, সাহস করে বসতেন?
+
+[ব্লক ২]
+STYLE: Same voice, serious, building tension, brisk. Stress "মাঝ আকাশে".
+TEXT: উনিশশো চুয়ান্ন সালে, দুনিয়ার প্রথম যাত্রীবাহী জেট, কমেট, দুইবার মাঝ আকাশে ভেঙে পড়ল। মারা গেলেন ছাপ্পান্ন জন।
+
+[ব্লক ৩]
+STYLE: Clear, lively explainer. Stress "বেলুনের মতো".
+TEXT: আকাশে বিমানের ভেতরে বাতাস চেপে রাখা হয়। তাই ওড়ার সময় বিমানের গা বেলুনের মতো একটু ফোলে, নামলে চুপসে যায়।
+
+[ব্লক ৪]
+STYLE: Friendly, everyday example, brisk.
+TEXT: এই টানটা গিয়ে ভিড় করে কোণায়। চিপসের প্যাকেট যেমন ছোট্ট খাঁজ থেকেই ফড়ফড় করে ছিঁড়ে যায়!
+
+[ব্লক ৫]
+STYLE: Energetic quiz host, fast countdown, very short gaps.
+TEXT: এবার কুইজ! প্রথম ফাটলটা ধরেছিল কোথায়? যাত্রীর জানালায়, নাকি ছাদের ওপর অ্যান্টেনার জানালায়? <short pause> তিন, দুই, এক!
+
+[ব্লক ৬]
+STYLE: Excited reveal. Stress "ছাদের ওপরে".
+TEXT: ছাদের ওপরে! অনেকে ভাবেন যাত্রীর জানালা, আসলে তা না। তবে দোষটা একই, চৌকোমতো কোণা।
+
+[ব্লক ৭]
+STYLE: Dramatic, detective tone, brisk.
+TEXT: ইঞ্জিনিয়াররা আস্ত একটা কমেটের বডি পানির ট্যাংকে ডুবিয়ে বারবার চাপ দিলেন। ফেটে গেল ঠিক এক চৌকোমতো জানালার কোণা থেকে!
+
+[ব্লক ৮]
+STYLE: Satisfied, clear, slightly slower on the first sentence.
+TEXT: গোল কোণায় টানটা এক জায়গায় জমতে পারে না, চারপাশ দিয়ে সহজে সরে যায়। তাই এখন যাত্রীবাহী বিমানের জানালা গোলমতো।
+
+[ব্লক ৯]
+STYLE: Casual, smiling, warm ending.
+TEXT: ভালো লাগলে লাইক দিন, সাবস্ক্রাইব করুন। আর পরের বার জানালার পাশে বসলে, গোল কোণাটাকে একটা ধন্যবাদ দিয়েন!
