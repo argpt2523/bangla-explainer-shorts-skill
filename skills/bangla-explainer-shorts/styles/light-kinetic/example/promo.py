@@ -147,7 +147,7 @@ def tracked(im, t, s, y, size, at):
         x += width(c, size, 800) + gap
 
 
-live(s3, lambda im, d, t: (tracked(im, t, 'Bangla Explainer', 680, 104, T(3, 5)), tracked(im, t, 'Shorts', 815, 132, T(3, 7))))
+live(s3, lambda im, d, t: (tracked(im, t, 'Bangla Explainer', 680, 104, T(3, 5)), tracked(im, t, 'Shorts', 815, 132, T(3, 5) + .35)))
 cue(T(3, 5), 'swish-hard', -8)
 cue(T(3, 7), 'cinematic-drum-big', -9)
 
@@ -548,7 +548,7 @@ C1_ = 47.4 - CUT
 
 
 def browser(im, d):
-    x0, y0 = 110, 600
+    x0, y0 = 110, 690 if os.environ.get('PROMO_URL') else 600
     card(im, (x0, y0, x0 + 860, y0 + 100 + GH.height + 20), 40)
     d = ImageDraw.Draw(im)
     for k, c in enumerate(((255, 95, 87), (254, 188, 46), (40, 200, 64))):
@@ -560,16 +560,16 @@ def browser(im, d):
 
 def url_pill(im, d):
     host, _, repo = os.environ.get('PROMO_URL', '').rpartition('/')
-    card(im, (60, 1745, 1020, 1890), 44, fill=INK)
-    text(im, 540, 1805, host + '/', 40, 500, (200, 200, 206), 'm')
-    text(im, 540, 1862, repo, 46, 800, WHITE, 'm')
+    card(im, (60, 515, 1020, 660), 44, fill=INK)
+    text(im, 540, 575, host + '/', 40, 500, (200, 200, 206), 'm')
+    text(im, 540, 632, repo, 46, 800, WHITE, 'm')
 
 
 s10a = scene(C0_, C1_)
 add(s10a, C0_ + .05, 'rise', browser, 'whoosh-medium-medium', -8, False)
 add(s10a, T(10, 1) - .1, 'pop', lambda im, d: pill(im, 830, 1620, 'ফ্রি', 90, GREEN, padx=60), 'cinematic-drum-big', -12)
 if os.environ.get('PROMO_URL'):
-    add(s10a, T(10, 3) + .1, 'rise', url_pill, 'pop-medium-in', -10, False)
+    add(s10a, C0_ + .25, 'rise', url_pill, 'pop-medium-in', -10, False)
 live(s10a, lambda im, d, t: mac_click(im, t, T(10, 2) - .1, T(10, 3), (920, 1700), (868, 930)))
 cue(T(10, 3), 'click-mouse-firm', -3)
 
