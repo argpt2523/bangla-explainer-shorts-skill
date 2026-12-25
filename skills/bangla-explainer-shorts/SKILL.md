@@ -1,10 +1,25 @@
 ---
 name: bangla-explainer-shorts
-description: Make a Bangla explainer YouTube Short (9:16, 2D flat motion graphics, word-highlight captions, quiz beat, CC0 sound design) in one consistent, tested style. Use whenever the user gives a video topic or asks for a short, explainer video, reel, "ভিডিও বানান", "শর্ট ভিডিও", "স্ক্রিপ্ট দিন", or sends a voice .wav and SRT for such a video, even if they do not name this skill.
+description: Make Bangla short videos (9:16) in one of two tested designs, asking which one first: an explainer (2D flat motion graphics, word-highlight captions, quiz beat) or a light kinetic promo reel for a tool, repo or product (large moving text, animated prompt box, cursor clicks), both with CC0 sound design. Use whenever the user gives a video topic or asks for a short, explainer video, promo, launch or showcase video, reel, "ভিডিও বানান", "শর্ট ভিডিও", "স্ক্রিপ্ট দিন", or sends a voice .wav and SRT for such a video, even if they do not name this skill.
 license: MIT
 ---
 
 # Bangla explainer Shorts
+
+## First: which design?
+This skill has two designs. Before researching or writing anything, find out which one the user wants.
+- If they already named it ("explainer", "promo", "kinetic", "like the airplane window video"), do not ask.
+- Otherwise ask with the AskUserQuestion tool (one question, two options). If the tool is not available, ask the same
+  question as plain text with the two options numbered, and wait.
+  - Question: কোন ডিজাইনে ভিডিও বানাব?
+  - এক্সপ্লেইনার: 2D মোশন গ্রাফিক্স, শব্দে শব্দে ক্যাপশন, মাঝখানে কুইজ। কোনো বিষয় বোঝানোর জন্য।
+  - লাইট কাইনেটিক: বড় চলন্ত লেখা, কার্ড, প্রম্পট বক্স। কোনো টুল, রেপো বা প্রোডাক্টের প্রোমোর জন্য।
+
+**Explainer**: follow the rest of this file.
+**Light kinetic**: follow `styles/light-kinetic/STYLE.md` and nothing from the explainer workflow below; the rules in
+`references/user-rules.md` about colour (no purple, light mood), sound and self-review apply to both.
+
+# Explainer design
 
 The engine that made the delivered videos is in `engine/`, one complete video as working code is in `example-window/`,
 stills of real videos made with it are in `assets/frames/`.
@@ -91,11 +106,6 @@ full-size frames of the hook, the quiz, each transition midpoint and the ending.
 Fix and re-render until clean. Then send the MP4 with 2 or 3 short Bangla lines: length, anything you changed, and that
 you checked frames and sound levels but **cannot hear**, so they should listen once on headphones before uploading.
 After delivery add the new palette to `references/used-palettes.md` or project memory.
-
-## Second style: light kinetic
-For a promo, a tool demo or a "type this and get that" video, read `styles/light-kinetic/STYLE.md`: light background,
-word-by-word kinetic text without a caption pill, slide-like cards and an animated prompt box with skill selection.
-The explainer style above stays the default.
 
 ## Fixed design spec (measured in the engine; logical 720x1280, output x1.5)
 

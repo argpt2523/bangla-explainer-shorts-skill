@@ -1,4 +1,4 @@
-# Bangla Explainer Shorts: an Agent Skill for Bengali YouTube Shorts
+# Bangla Explainer Shorts: an Agent Skill for Bengali YouTube Shorts and promo reels
 
 Turn a topic into a **Bangla (Bengali) explainer video for YouTube Shorts**, Reels or TikTok with Claude Code or another coding agent that reads [Agent Skills](https://agentskills.io): a researched script, 2D motion graphics, word-by-word highlighted Bengali captions, a quiz beat and CC0 sound effects chosen scene by scene, rendered to a 1080x1920, 30 fps MP4.
 
@@ -6,15 +6,19 @@ Turn a topic into a **Bangla (Bengali) explainer video for YouTube Shorts**, Ree
 
 **বাংলায়:** বিষয় বললে এজেন্ট রিসার্চ করে স্ক্রিপ্ট লেখে। আপনি সেই স্ক্রিপ্টের ভয়েস (.wav) আর সাবটাইটেল (.srt) দিলে সে অ্যানিমেশন, শব্দে শব্দে হাইলাইট হওয়া বাংলা ক্যাপশন আর সাউন্ড ইফেক্টসহ ভিডিও বানিয়ে দেয়।
 
-## Light kinetic style: sample frames
+## Two designs in one skill
 
-For promos and tool demos the skill also carries a light, slide-like style with an animated prompt box. These are stills drawn by the code in [`styles/light-kinetic/`](skills/bangla-explainer-shorts/styles/light-kinetic/), not frames from published videos.
+When you ask for a video, the agent first asks which design you want (it skips the question if you already said).
 
-![Sample frames: hook, shattered slide, icon ring, prompt box with the skill selected, script card, sound cues, comment call](docs/samples.jpg)
+### 1. Explainer
+For a topic: 2D motion graphics, word-by-word captions, a quiz beat. Frames from videos made with it:
 
-![Animated example scenes: airplane window, mosquito, sleep jerk, quicksand, rail stones, fuel pump, quiz, before and after, timeline and more](docs/examples.jpg)
+![Twelve frames from delivered explainer videos on different topics](docs/references.jpg)
 
-These are stills from the animated scenes in [`examples.py`](skills/bangla-explainer-shorts/styles/light-kinetic/examples.py).
+### 2. Light kinetic
+For a tool, repo or product promo: large moving text, cards, an animated prompt box and cursor clicks. Frames from a reel built with it:
+
+![Frames from a reel built with the light kinetic design](docs/light-kinetic.jpg)
 
 ## Sounds
 
@@ -46,7 +50,7 @@ cp -r bangla-explainer-shorts-skill/skills/bangla-explainer-shorts ~/.claude/ski
 ## Requirements
 
 - bash, git, Python 3, FFmpeg
-- Python packages: `pip install cairocffi numpy pillow` (Pillow needs raqm support, which shapes Bengali text correctly)
+- Python packages: `pip install cairocffi cairosvg numpy pillow` (Pillow needs raqm support, which shapes Bengali text correctly)
 - A network connection on the first run, to download the sound skill
 
 Tested on Linux. macOS and Windows have not been tested.
@@ -71,11 +75,18 @@ bash skills/bangla-explainer-shorts/engine/demo.sh
 
 The video is written to `/tmp/vid-demo/sfx/film.mp4`. With no voice, the sound check reports loudness below target; with a real voice track that goes away.
 
+The light kinetic design has its own check, which builds its example reel to `/tmp/promo-demo/promo.mp4`:
+
+```bash
+bash skills/bangla-explainer-shorts/styles/light-kinetic/engine/demo.sh
+```
+
 ## What is inside
 
 | Path | What it holds |
 |---|---|
 | `skills/bangla-explainer-shorts/SKILL.md` | the workflow and the fixed design spec |
+| `.../styles/light-kinetic/` | the second design: its own instructions, engine, example reel and reference frames |
 | `.../engine/` | renderer, word timing, palette, sound mix and review scripts |
 | `.../example-window/` | one complete video as code: "Why are airplane windows round?" |
 | `.../references/` | style rules, script format, scene patterns, sound design |
