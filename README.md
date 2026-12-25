@@ -18,7 +18,7 @@ These are stills from the animated scenes in [`examples.py`](skills/bangla-expla
 
 ## Sounds
 
-`engine/setup.sh` installs two CC0 sources: the 320 sounds of the [SFX Kit by Wyzowl](https://github.com/wyzowl/sfx-kit) (synthesised by code) and [Kenney](https://kenney.nl/assets)'s Impact Sounds and RPG Audio packs, bundled in `skills/bangla-explainer-shorts/assets/sfx/`.
+All 501 sounds ship inside the skill, in `skills/bangla-explainer-shorts/assets/sfx/`, all CC0: the 320 sounds of the [SFX Kit by Wyzowl](https://github.com/wyzowl/sfx-kit) (synthesised by code) and [Kenney](https://kenney.nl/assets)'s Impact Sounds and RPG Audio packs.
 
 ## Install
 
@@ -45,9 +45,9 @@ cp -r bangla-explainer-shorts-skill/skills/bangla-explainer-shorts ~/.claude/ski
 
 ## Requirements
 
-- bash, git, Python 3, FFmpeg, Node.js with npm
+- bash, git, Python 3, FFmpeg
 - Python packages: `pip install cairocffi numpy pillow` (Pillow needs raqm support, which shapes Bengali text correctly)
-- A network connection on the first run, to download the sound skill and the sound kit
+- A network connection on the first run, to download the sound skill
 
 Tested on Linux. macOS and Windows have not been tested.
 

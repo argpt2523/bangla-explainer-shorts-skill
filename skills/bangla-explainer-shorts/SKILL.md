@@ -38,10 +38,10 @@ Talk to the user in Bangla script (no Banglish) unless they write in another lan
 ### 2. Set up
 ```bash
 export VID_HOME=/tmp/vid          # a new folder per video
-bash <skill>/engine/setup.sh      # fonts, real-sfx (from Clipwing/skills), 320 CC0 sounds (npm @fastmotion/sfx@0.7.0); needs network once
+bash <skill>/engine/setup.sh      # fonts, real-sfx (from Clipwing/skills, needs network once), 501 CC0 sounds bundled in assets/sfx/
 cp <voice>.wav $VID_HOME/voice.wav ; cp <subtitles>.srt $VID_HOME/voice.srt   # write SRT pasted in chat to this file
 ```
-Needs bash, git, python3, ffmpeg, Node/npm, and pip packages cairocffi, numpy, pillow (with raqm, for Bengali shaping).
+Needs bash, git, python3, ffmpeg, and pip packages cairocffi, numpy, pillow (with raqm, for Bengali shaping).
 If something is missing and cannot be installed, say so; do not swap in another renderer or sound source.
 - Voice speed stays as sent unless the user asks. If they ask: `atempo` (pitch kept), and scale the SRT times too.
 
