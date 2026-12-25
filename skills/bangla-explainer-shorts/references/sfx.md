@@ -35,3 +35,11 @@ Names are the file names in `$VID_HOME/sfxwav/` without `.wav`. Look there befor
 Rules of thumb from the delivered videos: 60 to 90 cues per video, mostly different files (58 to 88 distinct),
 gains written -3 to -19 (helper adds +5 and per-sound corrections), one sound per visible event, nothing loud on a
 spoken word. `engine/sfx.sh` prints the critique; drop or lower what it flags until PASS.
+
+## Kenney Interface Sounds and UI Audio (assets/sfx/kenney-interface-sounds, kenney-ui-audio)
+Use these first for anything a screen does. Keep the Wyzowl kit for whooshes, typing and big hits, which these packs do not have.
+- Pointer click: `mouseclick1`, `mouserelease1`; buttons: `click1`, `click2`, `switch1..4`
+- Card, pop-up or icon arriving: `maximize_003`, `maximize_006`, `drop_001..004`, `pluck_001`
+- Success: `confirmation_001..004`; wrong or refused: `error_001..008`
+- Countdown: `tick_001`, `tick_002`; list or bar filling: `scroll_001..005`
+- Glass or screen touch: `glass_001..006`; opening a panel: `open_001..004`

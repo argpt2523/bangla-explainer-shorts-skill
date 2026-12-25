@@ -18,7 +18,7 @@ These are stills from the animated scenes in [`examples.py`](skills/bangla-expla
 
 ## Sounds
 
-All 501 sounds ship inside the skill, in `skills/bangla-explainer-shorts/assets/sfx/`, all CC0: the 320 sounds of the [SFX Kit by Wyzowl](https://github.com/wyzowl/sfx-kit) (synthesised by code) and [Kenney](https://kenney.nl/assets)'s Impact Sounds and RPG Audio packs.
+All 652 sounds ship inside the skill, in `skills/bangla-explainer-shorts/assets/sfx/`, all CC0: the 320 sounds of the [SFX Kit by Wyzowl](https://github.com/wyzowl/sfx-kit) (synthesised by code) and [Kenney](https://kenney.nl/assets)'s Impact Sounds, RPG Audio, Interface Sounds and UI Audio packs.
 
 ## Install
 

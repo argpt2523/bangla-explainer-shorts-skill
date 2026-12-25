@@ -38,7 +38,7 @@ Talk to the user in Bangla script (no Banglish) unless they write in another lan
 ### 2. Set up
 ```bash
 export VID_HOME=/tmp/vid          # a new folder per video
-bash <skill>/engine/setup.sh      # fonts, real-sfx (from Clipwing/skills, needs network once), 501 CC0 sounds bundled in assets/sfx/
+bash <skill>/engine/setup.sh      # fonts, real-sfx (from Clipwing/skills, needs network once), 652 CC0 sounds bundled in assets/sfx/
 cp <voice>.wav $VID_HOME/voice.wav ; cp <subtitles>.srt $VID_HOME/voice.srt   # write SRT pasted in chat to this file
 ```
 Needs bash, git, python3, ffmpeg, and pip packages cairocffi, numpy, pillow (with raqm, for Bengali shaping).
