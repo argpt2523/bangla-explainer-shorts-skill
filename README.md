@@ -22,11 +22,13 @@ For a tool, repo or product promo: large moving text, cards, an animated prompt 
 
 ## Sounds
 
-Sound effects come only from six recorded or designed CC0 packs that ship inside the skill, in
-`skills/bangla-explainer-shorts/assets/sfx/` (387 files): [Kenney](https://kenney.nl/assets)'s Impact Sounds, RPG Audio,
-Interface Sounds and UI Audio, the [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) by
-artisticdude and [Keyboard Soundpack #1](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes)
-by Unicae Games. The skill never generates a sound, never downloads a substitute and stops on an unknown sound name.
+Sound effects come only from nine CC0 packs that ship inside the skill, in `skills/bangla-explainer-shorts/assets/sfx/`
+(523 files): [Kenney](https://kenney.nl/assets)'s Impact Sounds, RPG Audio, Interface Sounds, UI Audio and Music
+Jingles, the [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) by artisticdude,
+[Keyboard Soundpack #1](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes) by Unicae
+Games, [Wierd Whooshes](https://opengameart.org/content/wierd-whooshes) by bosslevelaudio and
+[water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) by rubberduck. The skill
+never generates a sound, never downloads a substitute and stops on an unknown sound name.
 
 ## Install
 

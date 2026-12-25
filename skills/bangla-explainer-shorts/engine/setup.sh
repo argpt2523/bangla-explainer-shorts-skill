@@ -16,8 +16,8 @@ if [ ! -f "$H/real-sfx/scripts/mix.py" ]; then
   cp -r "$H/kit/clipwing/skills/real-sfx" "$H/real-sfx"
   rm -rf "$H/real-sfx/vendor/node_modules" "$H/real-sfx/evals" "$H/real-sfx/tests"
 fi
-# effects come only from the six packs in assets/sfx/, converted to wav once; nothing else is downloaded or generated
+# effects come only from the nine packs in assets/sfx/, converted to wav once; nothing else is downloaded or generated
 rm -rf "$H/sfxwav"; mkdir -p "$H/sfxwav"
 find "$K/assets/sfx" \( -name "*.ogg" -o -name "*.wav" \) | while read -r f; do rel="${f#"$K/assets/sfx/"}"; o="$H/sfxwav/${rel%.*}.wav"; mkdir -p "$(dirname "$o")"; ffmpeg -nostdin -v error -y -i "$f" -ar 48000 "$o"; done
 (cd "$H/real-sfx" && python3 scripts/setup.py init --library main="$H/sfxwav" --index >/dev/null && python3 scripts/setup.py check | tail -5)
-echo "setup done: $H  ($(find "$H/sfxwav" -name "*.wav" | wc -l) sounds from the six bundled packs)"
+echo "setup done: $H  ($(find "$H/sfxwav" -name "*.wav" | wc -l) sounds from the bundled packs)"

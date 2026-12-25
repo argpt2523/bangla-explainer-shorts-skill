@@ -13,7 +13,7 @@
 - Quality must not drop at all. Review the whole video yourself and deliver only if it is right.
 
 ## Added later (newer beats older)
-- Sound effects only from the six bundled zips. No code-made, generic, AI-generated or model-training stock sound; if
+- Sound effects only from the bundled zips. No code-made, generic, AI-generated or model-training stock sound; if
   something is missing, ask for another zip.
 - No purple: "ai slopy". No dark mood: light mood. Subtitles must stay, placed low, without clashing with the frames. Scene changes must not feel like slides.
 - Short videos: viewers leave early, so follow retention rules: question hook in the first sentence, like/subscribe at the END, a change on screen every 1.5 to 2.5 s, a mid-video quiz, the real answer late.

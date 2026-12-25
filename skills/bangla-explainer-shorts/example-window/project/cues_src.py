@@ -2,7 +2,7 @@ from scenes import T, SCENES, DUR
 from sfxlib import add, write
 
 # camera moves between scenes
-for (a,_,tr),n in zip(SCENES[1:],['maximize_007','clothBelt','bookFlip3','swish-4','minimize_005','open_001','rollover4','cloth3']):
+for (a,_,tr),n in zip(SCENES[1:],['maximize_007','whoosh-01','bookFlip3','swish-4','minimize_005','open_001','rollover4','whoosh-05']):
     add(a+0.18,n,-10)
 # 1 hook: cabin, window turns square, cracks
 add(0.0,'swish-7',-27,anchor='start'); add(T(1,3),'pluck_001',-9); add(T(1,5)-0.1,'maximize_002',-9,anchor='start'); add(T(1,6)+0.05,'impactGlass_light_000',-9); add(T(1,6)+0.3,'glass_002',-12)
@@ -25,7 +25,7 @@ add(38.1,'confirmation_001',-10); add(38.55,'open_003',-11); add(38.85,'glass_00
 add(T(6,2)-0.1,'minimize_001',-9); add(T(6,4)-0.1,'back_001',-8); add(T(6,6)-0.05,'error_004',-10); add(T(6,6)+0.3,'scratch_001',-13,anchor='start')
 add(T(6,9)-0.1,'bookClose',-9); add(T(6,9)+0.25,'cloth1',-8); add(T(6,12)-0.1,'glass_001',-12,anchor='start')
 # 7 water tank
-add(T(7,3)-0.1,'switch_003',-9,anchor='start'); add(T(7,5)-0.3,'toggle_001',-11,anchor='start'); add(T(7,7)-0.1,'impactSoft_medium_000',-18,highpass=200); add(T(7,7)+0.45,'drop_003',-9,anchor='start')
+add(T(7,3)-0.1,'switch_003',-9,anchor='start'); add(T(7,5)-0.3,'toggle_001',-11,anchor='start'); add(T(7,7)-0.1,'splash_01',-12); add(T(7,7)+0.45,'bubble_01',-12,anchor='start')
 for k,n in enumerate(('switch_005','switch_002','metalClick')): add(T(7,8)+k*0.56,n,-9)
 add(T(7,11)-0.05,'impactPunch_medium_001',-13,highpass=200); add(T(7,11)+0.45,'impactPlank_medium_000',-18,highpass=200)
 add(T(7,14)-0.1,'drop_002',-9); add(T(7,14)+0.55,'switch12',-7)

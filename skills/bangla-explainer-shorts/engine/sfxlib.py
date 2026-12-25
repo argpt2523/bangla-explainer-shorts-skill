@@ -5,7 +5,7 @@ ID={os.path.splitext(os.path.basename(s['path']))[0]:s['id'] for s in json.load(
 C=[]
 def add(t,name,g=-6,**ex):
     if name not in ID:
-        raise SystemExit(f"sound '{name}' is not in the six bundled packs: use a file name from {HOME}/sfxwav, or ask the user for another zip")
+        raise SystemExit(f"sound '{name}' is not in the bundled packs: use a file name from {HOME}/sfxwav, or ask the user for another zip")
     C.append((round(max(0,t),3),name,g,ex))
 def write(dur):
     cues=[]

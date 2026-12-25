@@ -1,8 +1,9 @@
 # Sound design
 
-**Sound effects rule (both designs, no exceptions).** Effects come only from the six packs bundled in `assets/sfx/`:
-Kenney Impact Sounds, RPG Audio, Interface Sounds and UI Audio, artisticdude's Swishes Sound Pack and Unicae Games
-Keyboard Soundpack #1 (387 files). Never use a generic, synthesised, AI-generated or model-training stock sound, never
+**Sound effects rule (both designs, no exceptions).** Effects come only from the nine packs bundled in `assets/sfx/`:
+Kenney Impact Sounds, RPG Audio, Interface Sounds, UI Audio and Music Jingles, artisticdude's Swishes Sound Pack,
+Unicae Games Keyboard Soundpack #1, bosslevelaudio's Wierd Whooshes and rubberduck's water / splash / slime pack
+(523 files). Never use a generic, synthesised, AI-generated or model-training stock sound, never
 make one with code, never download a substitute. The engines stop with an error on any other name. If a type you need
 is not in these packs, leave that moment silent, tell the user which type is missing and ask for another zip.
 
@@ -28,6 +29,9 @@ Names are the file names in `$VID_HOME/sfxwav/` without `.wav`. Look there befor
 | something leaving or shrinking | minimize_*, close_* |
 | option or button pressed, mouse | click1, click2, mouseclick1, mouserelease1, switch* |
 | typing | one keypress-001 to keypress-032 per letter; human_vel-* for a long burst (trim it) |
+| long transition, big reveal | whoosh-01 to whoosh-11 (1 to 2 s) |
+| water, liquid | splash_01-15, bubble_01-03, loop_water_01-03, loop_rain, loop_bubbles_*; slime_* only for slimy things |
+| title sting, success moment (one or two per video, quietly) | jingles_PIZZI*, jingles_STEEL*, jingles_HIT*; jingles_SAX* for a light joke; jingles_NES* only for a game topic |
 | countdown, clock | tick_001, tick_002, tick_004 |
 | right / wrong | confirmation_* / error_* |
 | number or list filling | scroll_* |
@@ -35,7 +39,7 @@ Names are the file names in `$VID_HOME/sfxwav/` without `.wav`. Look there befor
 | paper, card, cloth, metal | bookFlip*, bookPlace*, cloth*, metalClick, metalLatch |
 | writing, drawing | scratch_* |
 
-Not in these packs: long risers, long whooshes, water, musical stings. Leave those moments silent or ask for a zip.
+Not in these packs: rising tension sounds (risers). Leave those moments silent or ask for a zip.
 
 Rules of thumb from the delivered videos: 60 to 90 cues per video, mostly different files, gains written -3 to -19
 (the helper adds +8), one sound per visible event, nothing loud on a spoken word. `engine/sfx.sh` prints the critique;

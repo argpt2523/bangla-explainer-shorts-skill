@@ -10,7 +10,7 @@ def mix(cues, dur, sfx_dir, out):
     rnd = random.Random(1)
     unknown = sorted({c[1] for c in cues if c[1] not in lib})
     if unknown:
-        raise SystemExit(f"not in the six bundled packs: {', '.join(unknown)}. Use a file name from {sfx_dir}, or ask the user for another zip.")
+        raise SystemExit(f"not in the bundled packs: {', '.join(unknown)}. Use a file name from {sfx_dir}, or ask the user for another zip.")
     for at, name, gain in cues:
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', lib[name], '-f', 'f32le', '-ac', '2', '-ar', str(sr), '-'], capture_output=True, check=True).stdout
         a = np.frombuffer(raw, np.float32).reshape(-1, 2)

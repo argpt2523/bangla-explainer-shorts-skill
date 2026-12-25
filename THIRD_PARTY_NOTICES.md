@@ -10,6 +10,9 @@ The MIT license in `LICENSE` covers this repository's own files. These parts kee
 | [Impact Sounds](https://kenney.nl/assets/impact-sounds), [RPG Audio](https://kenney.nl/assets/rpg-audio), [Interface Sounds](https://kenney.nl/assets/interface-sounds) and [UI Audio](https://kenney.nl/assets/ui-audio) | `skills/bangla-explainer-shorts/assets/sfx/` | Kenney | CC0 1.0 (`License.txt` in each folder) | included |
 | [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) | `skills/bangla-explainer-shorts/assets/sfx/swishes/` | artisticdude | CC0 1.0 (`License.txt`) | included |
 | [Keyboard Soundpack #1](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes) | `skills/bangla-explainer-shorts/assets/sfx/unicae-keyboard/` | Unicae Games | CC0 1.0 (`License.txt`) | included |
+| [Music Jingles](https://kenney.nl/assets/music-jingles) | `skills/bangla-explainer-shorts/assets/sfx/music-jingles/` | Kenney | CC0 1.0 (`License.txt`) | included |
+| [Wierd Whooshes](https://opengameart.org/content/wierd-whooshes), cut into 11 files | `skills/bangla-explainer-shorts/assets/sfx/weird-whooshes/` | bosslevelaudio | CC0 1.0, one of the licences the source offers (`License.txt`) | included |
+| [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) | `skills/bangla-explainer-shorts/assets/sfx/water-splash/` | rubberduck | CC0 1.0 (`License.txt`) | included |
 | Hind Siliguri and Inter fonts | `skills/bangla-explainer-shorts/styles/light-kinetic/engine/fonts/` | Indian Type Foundry; The Inter Project Authors | SIL OFL 1.1 (in the same folder) | included |
 | GitHub mark (from `@primer/octicons`), Claude and Gemini icons (from `simple-icons`) | `skills/bangla-explainer-shorts/styles/light-kinetic/engine/icons/` | GitHub, Inc.; Anthropic; Google | trademarks of their owners; used only to name the products, no endorsement implied | included |
 
