@@ -24,7 +24,7 @@ def back(x):
 
 @lru_cache(maxsize=None)
 def font(size, weight=500, bengali=False):
-    name = f'noto-sans-bengali-bengali-{weight}' if bengali else f'inter-latin-{weight}'
+    name = f'hind-siliguri-bengali-{min(weight, 700)}' if bengali else f'inter-latin-{weight}'
     return ImageFont.truetype(f'{HERE}/fonts/{name}-normal.woff2', int(size), layout_engine=ImageFont.Layout.RAQM)
 
 
@@ -210,3 +210,40 @@ def blur_flash(img, p):
     dark.putalpha(v)
     out.alpha_composite(dark)
     return out
+
+
+@lru_cache(maxsize=1)
+def _mac_cursor():
+    k = 8
+    pts = [(1, 1), (1, 17.6), (4.9, 13.9), (7.5, 20), (10.6, 18.7), (8, 12.8), (13.3, 12.8)]
+    poly = [((x + 3) * k, (y + 3) * k) for x, y in pts]
+    size = (20 * k, 27 * k)
+    out = Image.new('RGBA', size, (0, 0, 0, 0))
+    sh = Image.new('L', size, 0)
+    ImageDraw.Draw(sh).polygon([(x + 6, y + 10) for x, y in poly], fill=90)
+    out.putalpha(sh.filter(ImageFilter.GaussianBlur(10)))
+    d = ImageDraw.Draw(out)
+    d.line(poly + [poly[0], poly[1]], fill=(255, 255, 255, 255), width=int(2.6 * k), joint='curve')
+    d.polygon(poly, fill=(0, 0, 0, 255))
+    return out.resize((size[0] * 5 // 8, size[1] * 5 // 8), Image.LANCZOS)
+
+
+def mac_click(img, t, start, at, frm, to):
+    """macOS arrow cursor glides from frm to to between start and at, then clicks. Cue 'click-mouse-firm' at `at`."""
+    if t < start:
+        return
+    u = clamp((t - start) / max(0.01, at - start - 0.08))
+    u = u * u * (3 - 2 * u)
+    x = frm[0] + (to[0] - frm[0]) * u
+    y = frm[1] + (to[1] - frm[1]) * u - 90 * math.sin(math.pi * u)
+    r = clamp((t - at) / 0.35)
+    if 0 < r < 1:
+        ring = Image.new('RGBA', img.size, (0, 0, 0, 0))
+        R = 26 + 74 * ease(r)
+        ImageDraw.Draw(ring).ellipse((to[0] - R, to[1] - R, to[0] + R, to[1] + R), outline=(60, 60, 66, int(170 * (1 - r))), width=7)
+        img.alpha_composite(ring)
+    sprite = _mac_cursor()
+    s = 1 - 0.16 * max(0, 1 - abs(t - at) / 0.1)
+    if s < 1:
+        sprite = sprite.resize((int(sprite.width * s), int(sprite.height * s)), Image.BICUBIC)
+    img.alpha_composite(sprite, (int(x - 20 * s), int(y - 20 * s)))

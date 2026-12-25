@@ -11,11 +11,9 @@ T_TYPE, CPS1 = 0.6, 9
 T_MENU = T_TYPE + 1 / CPS1
 T_PICK = T_TYPE + len(TYPED) / CPS1 + 0.75
 T_ASK, CPS2 = T_PICK + 0.55, 17
-T_SEND = T_ASK + len(ASK) / CPS2 + 0.7
+T_SEND = T_ASK + len(ASK) / CPS2 + 0.95
 DUR = T_SEND + 1.2
 MENU = [(SKILL, 'বাংলা এক্সপ্লেইনার শর্টস বানায়'), ('brand-guidelines', 'ব্র্যান্ডের রং আর ফন্ট'), ('pdf', 'পিডিএফ পড়া আর বানানো')]
-EVENTS = ([(T_TYPE + i / CPS1, 'key') for i in range(len(TYPED))] + [(T_MENU, 'menu'), (T_PICK, 'select')]
-          + [(T_ASK + i / CPS2, 'key') for i in range(0, len(ASK), 2)] + [(T_SEND, 'send')])
 
 
 def clusters(s):
@@ -26,6 +24,14 @@ def clusters(s):
             out[-1] += ch
         else:
             out.append(ch)
+    return out
+
+
+def key_events(s, start, cps):
+    out, n = [], 0
+    for c in clusters(s):
+        out.append((start + n / cps, 'keyboard-space-soft' if c == ' ' else ('keyboard-letter-soft', 'keyboard-letter-medium', 'keyboard-letter-firm')[len(out) % 3]))
+        n += len(c)
     return out
 
 
@@ -48,6 +54,10 @@ def wrap(s, size, maxw):
         else:
             lines[-1] = trial
     return lines
+
+
+EVENTS = (key_events(TYPED, T_TYPE, CPS1) + [(T_MENU, 'pop-medium-in'), (T_PICK, 'click-button-medium')]
+          + key_events(ASK, T_ASK, CPS2) + [(T_SEND, 'click-mouse-firm'), (T_SEND + 0.2, 'whoosh-fast-soft')])
 
 
 def frame(t):
@@ -124,6 +134,7 @@ def frame(t):
         words(img, y1 + 130, [('স্কিল', 46, 800), ('বেছে', 40, 500), ('নিন', 40, 500)], t - T_PICK - 0.1)
     if t >= T_SEND + 0.25:
         words(img, y1 + 140, [('ব্যস,', 56, 500), ('কাজ', 66, 800), ('শুরু', 66, 800)], t - T_SEND - 0.25)
+    mac_click(img, t, T_SEND - 0.85, T_SEND, (700, y1 + 420), (sx + 4, by + 6))
     k = 1 + 0.05 * zoom
     if k > 1:
         cw, ch = W / k, H / k

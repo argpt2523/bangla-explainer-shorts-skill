@@ -9,7 +9,7 @@ The MIT license in `LICENSE` covers this repository's own files. These parts kee
 | [real-sfx](https://github.com/Clipwing/skills/tree/main/skills/real-sfx) | not in this repository | Alexander Korbanov (Clipwing) | its README states "Scripts: MIT" | `engine/setup.sh` downloads it from its own repository, pinned to one commit |
 | [SFX Kit by Wyzowl](https://github.com/wyzowl/sfx-kit) sounds, packaged as `@fastmotion/sfx@0.7.0` | not in this repository | Wyzowl; packaged by fastmotion | sounds CC0 1.0, package code MIT | `engine/setup.sh` downloads it from npm |
 | [Impact Sounds](https://kenney.nl/assets/impact-sounds) and [RPG Audio](https://kenney.nl/assets/rpg-audio) | `skills/bangla-explainer-shorts/assets/sfx/` | Kenney | CC0 1.0 (`License.txt` in each folder) | included |
-| Noto Sans Bengali and Inter fonts | `skills/bangla-explainer-shorts/styles/light-kinetic/fonts/` | The Noto Project Authors; The Inter Project Authors | SIL OFL 1.1 (in the same folder) | included |
+| Hind Siliguri and Inter fonts | `skills/bangla-explainer-shorts/styles/light-kinetic/fonts/` | Indian Type Foundry; The Inter Project Authors | SIL OFL 1.1 (in the same folder) | included |
 | GitHub mark (from `@primer/octicons`) and Claude mark (from `simple-icons`) | `skills/bangla-explainer-shorts/styles/light-kinetic/icons/` | GitHub, Inc.; Anthropic | trademarks of their owners; used only to name the products, no endorsement implied | included |
 
 Python packages (cairocffi, numpy, Pillow, cairosvg) and FFmpeg are installed by you and keep their own licenses.

@@ -12,6 +12,10 @@ For promos and tool demos the skill also carries a light, slide-like style with 
 
 ![Sample frames: hook, shattered slide, icon ring, prompt box with the skill selected, script card, sound cues, comment call](docs/samples.jpg)
 
+![Animated example scenes: airplane window, mosquito, sleep jerk, quicksand, rail stones, fuel pump, quiz, before and after, timeline and more](docs/examples.jpg)
+
+These are stills from the animated scenes in [`examples.py`](skills/bangla-explainer-shorts/styles/light-kinetic/examples.py).
+
 ## Sounds
 
 `engine/setup.sh` installs two CC0 sources: the 320 sounds of the [SFX Kit by Wyzowl](https://github.com/wyzowl/sfx-kit) (synthesised by code) and [Kenney](https://kenney.nl/assets)'s Impact Sounds and RPG Audio packs, bundled in `skills/bangla-explainer-shorts/assets/sfx/`.

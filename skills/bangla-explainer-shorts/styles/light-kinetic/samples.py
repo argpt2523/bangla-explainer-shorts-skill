@@ -60,7 +60,7 @@ def ring():
     cx, cy, r = 540, 1110, 360
     for a in range(0, 360, 6):
         d.arc((cx - r, cy - r, cx + r, cy + r), a, a + 3, fill=(150, 150, 156), width=4)
-    for i, (k, label) in enumerate([('search', 'রিসার্চ'), ('doc', 'স্ক্রিপ্ট'), ('mic', 'ভয়েস'), ('pen', 'দৃশ্য'), ('cc', 'ক্যাপশন'), ('wave', 'সাউন্ড')]):
+    for i, (k, label) in enumerate([('search', 'রিসার্চ'), ('doc', 'স্ক্রিপ্ট'), ('mic', 'ভয়েস'), ('pen', 'সিন'), ('cc', 'ক্যাপশন'), ('wave', 'সাউন্ড')]):
         a = math.radians(-90 + i * 60)
         x, y = cx + r * math.cos(a), cy + r * math.sin(a)
         disc(img, x, y, 92)
@@ -126,7 +126,7 @@ def phones():
         mask = Image.new('L', src.size, 0)
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, src.width - 1, src.height - 1), 36, fill=255)
         img.paste(src, (x + 10, y + 10), mask)
-    words(img, 1500, [('নতুন', 56, 500), ('টপিক,', 66, 800), ('নতুন', 56, 500), ('দৃশ্য', 66, 800)])
+    words(img, 1500, [('নতুন', 56, 500), ('টপিক,', 66, 800), ('নতুন', 56, 500), ('সিন', 66, 800)])
     return img
 
 
@@ -134,8 +134,8 @@ def checklist():
     img = canvas()
     words(img, 420, [('ভিডিওতে', 64, 500), ('থাকছে', 80, 800)])
     d = ImageDraw.Draw(img)
-    for i, (k, s) in enumerate((('pen', 'টপিক মিলিয়ে আঁকা দৃশ্য'), ('cc', 'শব্দে শব্দে বাংলা ক্যাপশন'),
-                                ('search', 'মাঝখানে একটা কুইজ'), ('wave', 'দৃশ্য মিলিয়ে সাউন্ড'), ('check', 'নিজে রিভিউ করে ডেলিভারি'))):
+    for i, (k, s) in enumerate((('pen', 'টপিক মিলিয়ে আঁকা সিন'), ('cc', 'শব্দে শব্দে বাংলা ক্যাপশন'),
+                                ('search', 'মাঝখানে একটা কুইজ'), ('wave', 'সিন মিলিয়ে সাউন্ড ইফেক্টস'), ('check', 'নিজে রিভিউ করে ডেলিভারি'))):
         y = 620 + i * 180
         card(img, (130, y, 950, y + 140), 40, alpha=46, dx=16, dy=24, blur=26)
         d = ImageDraw.Draw(img)
@@ -146,11 +146,11 @@ def checklist():
 
 def sound():
     img = canvas()
-    words(img, 420, [('প্রতিটা', 60, 500), ('দৃশ্যে', 72, 800)])
+    words(img, 420, [('প্রতিটা', 60, 500), ('সিনে', 72, 800)])
     words(img, 540, [('মিলিয়ে', 60, 500), ('সাউন্ড', 96, 800)])
     card(img, (70, 720, 1010, 1320), 40)
     d = ImageDraw.Draw(img)
-    rows = (('whoosh', 'দৃশ্য বদল', 0.02, .24), ('pop', 'কার্ড আসা', .30, .12), ('glass', 'ভেঙে পড়া', .50, .22),
+    rows = (('whoosh', 'সিন চেঞ্জ', 0.02, .24), ('pop', 'কার্ড আসা', .30, .12), ('glass', 'ভেঙে পড়া', .50, .22),
             ('keyboard', 'টাইপ করা', .26, .40), ('riser', 'রিভিলের আগে', .58, .34))
     for i, (name, label, a, w) in enumerate(rows):
         y = 790 + i * 104
@@ -194,11 +194,11 @@ def cta():
     img = canvas()
     grid(img, W / 2, 1020)
     words(img, 520, [('কমেন্টে', 72, 500), ('লিখুন', 72, 500)])
-    text(img, W / 2, 700, '“রেপো”', 150, 800, INK, 'm')
+    text(img, W / 2, 700, '“repo”', 150, 800, INK, 'm')
     card(img, (130, 850, 950, 1060), 46)
     d = ImageDraw.Draw(img)
     d.ellipse((180, 905, 280, 1005), fill=(226, 226, 230))
-    text(img, 320, 975, 'রেপো', 60, 700)
+    text(img, 320, 975, 'repo', 60, 700)
     d.ellipse((820, 910, 910, 1000), fill=ACCENT)
     d.line((865, 978, 865, 932), fill=CARD, width=7)
     d.line([(845, 952), (865, 931), (885, 952)], fill=CARD, width=7, joint='curve')
