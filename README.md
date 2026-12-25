@@ -57,7 +57,7 @@ cp -r bangla-explainer-shorts-skill/skills/bangla-explainer-shorts ~/.claude/ski
 
 - bash, git, Python 3, FFmpeg
 - Python packages: `pip install cairocffi cairosvg numpy pillow` (Pillow needs raqm support, which shapes Bengali text correctly)
-- A network connection on the first run, to download the sound skill
+- A network connection on the first run: the explainer design downloads the `real-sfx` mixing tool from GitHub (the sounds themselves ship inside the skill), and either design installs any missing Python package
 
 Tested on Linux. macOS and Windows have not been tested.
 
