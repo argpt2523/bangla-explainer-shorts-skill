@@ -115,7 +115,7 @@ def voice():
 
 def phones():
     img = canvas()
-    words(img, 320, [('এই', 60, 500), ('স্কিলে', 60, 500), ('বানানো', 72, 800)])
+    words(img, 320, [('এই', 60, 500), ('স্টাইলে', 60, 500), ('বানানো', 72, 800)])
     words(img, 430, [('আসল', 72, 800), ('ভিডিও', 60, 500)])
     for x, y, name in ((60, 640, 'mechanism-cutaway-arrows'), (715, 640, 'quiz-countdown-window'), (355, 560, 'hook-choice-window')):
         w, h = 305 if x != 355 else 370, 0
