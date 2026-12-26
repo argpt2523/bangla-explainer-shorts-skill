@@ -9,6 +9,9 @@ python3 -c "from PIL import features; assert features.check('raqm'), 'Pillow wit
 cp "$K"/assets/fonts/*.ttf "$H/fonts/"
 # real-sfx by Alexander Korbanov (Clipwing) is downloaded from its own repository, pinned to a tested commit
 REAL_SFX_REF=edbefcbc3474869e6cc1e8a7ca583b0efd0dab7e
+if [ ! -f "$H/real-sfx/scripts/mix.py" ] && [ -f "$K/vendor/real-sfx/scripts/mix.py" ]; then
+  rm -rf "$H/real-sfx"; cp -r "$K/vendor/real-sfx" "$H/real-sfx"
+fi
 if [ ! -f "$H/real-sfx/scripts/mix.py" ]; then
   rm -rf "$H/kit/clipwing"; git init -q "$H/kit/clipwing"
   git -C "$H/kit/clipwing" fetch -q --depth 1 https://github.com/Clipwing/skills "$REAL_SFX_REF"
@@ -18,6 +21,8 @@ if [ ! -f "$H/real-sfx/scripts/mix.py" ]; then
 fi
 # effects come only from the nine packs in assets/sfx/, converted to wav once; nothing else is downloaded or generated
 rm -rf "$H/sfxwav"; mkdir -p "$H/sfxwav"
-find "$K/assets/sfx" \( -name "*.ogg" -o -name "*.wav" \) | while read -r f; do rel="${f#"$K/assets/sfx/"}"; o="$H/sfxwav/${rel%.*}.wav"; mkdir -p "$(dirname "$o")"; ffmpeg -nostdin -v error -y -i "$f" -ar 48000 "$o"; done
+rm -rf "$H/sfxsrc"; mkdir -p "$H/sfxsrc"
+for z in "$K"/assets/sfx/*.zip; do python3 -m zipfile -e "$z" "$H/sfxsrc"; done
+find "$H/sfxsrc" \( -name "*.ogg" -o -name "*.wav" \) | while read -r f; do rel="${f#"$H/sfxsrc/"}"; o="$H/sfxwav/${rel%.*}.wav"; mkdir -p "$(dirname "$o")"; ffmpeg -nostdin -v error -y -i "$f" -ar 48000 "$o"; done
 (cd "$H/real-sfx" && python3 scripts/setup.py init --library main="$H/sfxwav" --index >/dev/null && python3 scripts/setup.py check | tail -5)
 echo "setup done: $H  ($(find "$H/sfxwav" -name "*.wav" | wc -l) sounds from the bundled packs)"

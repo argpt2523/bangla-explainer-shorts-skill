@@ -1,6 +1,6 @@
-# Which sound for what (file names from assets/sfx)
+# Which sound for what (file names inside the assets/sfx zips; setup unpacks them into $PROMO_HOME/sfxwav)
 
-**Sound effects rule (both designs, no exceptions).** Effects come only from the nine packs bundled in `assets/sfx/`:
+**Sound effects rule (both designs, no exceptions).** Effects come only from the nine packs bundled in `assets/sfx/` (one zip per pack; setup unpacks them):
 Kenney Impact Sounds, RPG Audio, Interface Sounds, UI Audio and Music Jingles, artisticdude's Swishes Sound Pack,
 Unicae Games Keyboard Soundpack #1, bosslevelaudio's Wierd Whooshes and rubberduck's water / splash / slime pack
 (523 files). Never use a generic, synthesised, AI-generated or model-training stock sound, never

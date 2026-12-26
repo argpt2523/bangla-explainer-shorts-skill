@@ -30,7 +30,7 @@ The second design of this skill: a 35 to 60 second 1080x1920, 30 fps reel for a 
 - No big subtitle bar. The spoken words appear as large kinetic text in the upper third.
 - Every person in a mock-up has an avatar icon; no grey empty circles.
 - Every element that stands alone is centred.
-- Sound effects come only from the nine packs in `<skill>/assets/sfx/` (see the rule in `SKILL.md`). Never a generic,
+- Sound effects come only from the nine zipped packs in `<skill>/assets/sfx/` (see the rule in `SKILL.md`). Never a generic,
   synthesised, AI-generated or model-training stock sound. If a type is missing, ask the user for another zip.
 - A screenshot of a real page is taken fresh, never drawn or edited to show numbers that are not there.
 

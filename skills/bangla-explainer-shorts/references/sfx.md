@@ -1,14 +1,14 @@
 # Sound design
 
-**Sound effects rule (both designs, no exceptions).** Effects come only from the nine packs bundled in `assets/sfx/`:
+**Sound effects rule (both designs, no exceptions).** Effects come only from the nine packs bundled in `assets/sfx/` (one zip per pack; setup unpacks them):
 Kenney Impact Sounds, RPG Audio, Interface Sounds, UI Audio and Music Jingles, artisticdude's Swishes Sound Pack,
 Unicae Games Keyboard Soundpack #1, bosslevelaudio's Wierd Whooshes and rubberduck's water / splash / slime pack
 (523 files). Never use a generic, synthesised, AI-generated or model-training stock sound, never
 make one with code, never download a substitute. The engines stop with an error on any other name. If a type you need
 is not in these packs, leave that moment silent, tell the user which type is missing and ask for another zip.
 
-`engine/setup.sh` converts them into `$VID_HOME/sfxwav/`. They are placed and mixed by the `real-sfx` skill by Clipwing
-(installed into `$VID_HOME/real-sfx/`; read its `SKILL.md`), used only as a mixer on these files. All packs are CC0.
+`engine/setup.sh` unzips and converts them into `$VID_HOME/sfxwav/` (look up sound names there). They are placed and mixed by the `real-sfx` skill by Clipwing
+(installed into `$VID_HOME/real-sfx/`; read its `SKILL.md`, or `GUIDE.md` in a bundled copy), used only as a mixer on these files. All packs are CC0.
 
 ## cues_src.py
 ```python

@@ -22,7 +22,7 @@ For a tool, repo or product promo: large moving text, cards, an animated prompt 
 
 ## Sounds
 
-Sound effects come only from nine CC0 packs that ship inside the skill, in `skills/bangla-explainer-shorts/assets/sfx/`
+Sound effects come only from nine CC0 packs that ship inside the skill, one zip per pack in `skills/bangla-explainer-shorts/assets/sfx/`
 (523 files): [Kenney](https://kenney.nl/assets)'s Impact Sounds, RPG Audio, Interface Sounds, UI Audio and Music
 Jingles, the [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) by artisticdude,
 [Keyboard Soundpack #1](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes) by Unicae
