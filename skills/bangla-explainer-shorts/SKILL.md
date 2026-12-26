@@ -6,7 +6,7 @@ license: MIT
 
 # Bangla explainer Shorts
 
-**Sound effects rule (both designs, no exceptions).** Effects come only from the nine packs bundled in `assets/sfx/` (one zip per pack; setup unpacks them):
+**Sound effects rule (both designs, no exceptions).** Effects come only from the nine packs bundled in `assets/sfx/` (one FLAC file per pack plus `index.json`; setup splits them into single sounds):
 Kenney Impact Sounds, RPG Audio, Interface Sounds, UI Audio and Music Jingles, artisticdude's Swishes Sound Pack,
 Unicae Games Keyboard Soundpack #1, bosslevelaudio's Wierd Whooshes and rubberduck's water / splash / slime pack
 (523 files). Never use a generic, synthesised, AI-generated or model-training stock sound, never
@@ -60,7 +60,7 @@ Talk to the user in Bangla script (no Banglish) unless they write in another lan
 ### 2. Set up
 ```bash
 export VID_HOME=/tmp/vid          # a new folder per video
-bash <skill>/engine/setup.sh      # fonts, real-sfx (bundled copy in vendor/ if present, else needs network once), unzips the nine sound packs
+bash <skill>/engine/setup.sh      # fonts, real-sfx (bundled copy in vendor/ if present, else needs network once), splits the nine sound packs
 cp <voice>.wav $VID_HOME/voice.wav ; cp <subtitles>.srt $VID_HOME/voice.srt   # write SRT pasted in chat to this file
 ```
 Needs bash, git, python3, ffmpeg, and pip packages cairocffi, numpy, pillow (with raqm, for Bengali shaping).

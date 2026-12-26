@@ -21,8 +21,6 @@ if [ ! -f "$H/real-sfx/scripts/mix.py" ]; then
 fi
 # effects come only from the nine packs in assets/sfx/, converted to wav once; nothing else is downloaded or generated
 rm -rf "$H/sfxwav"; mkdir -p "$H/sfxwav"
-rm -rf "$H/sfxsrc"; mkdir -p "$H/sfxsrc"
-for z in "$K"/assets/sfx/*.zip; do python3 -m zipfile -e "$z" "$H/sfxsrc"; done
-find "$H/sfxsrc" \( -name "*.ogg" -o -name "*.wav" \) | while read -r f; do rel="${f#"$H/sfxsrc/"}"; o="$H/sfxwav/${rel%.*}.wav"; mkdir -p "$(dirname "$o")"; ffmpeg -nostdin -v error -y -i "$f" -ar 48000 "$o"; done
+python3 "$K/engine/unpack_sfx.py" "$K/assets/sfx" "$H/sfxwav"
 (cd "$H/real-sfx" && python3 scripts/setup.py init --library main="$H/sfxwav" --index >/dev/null && python3 scripts/setup.py check | tail -5)
 echo "setup done: $H  ($(find "$H/sfxwav" -name "*.wav" | wc -l) sounds from the bundled packs)"
