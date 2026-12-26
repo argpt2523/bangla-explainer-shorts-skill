@@ -40,5 +40,4 @@ The white design of this skill: a 35 to 60 second 1080x1920, 30 fps reel for a p
 ## Extras
 - `engine/prompt_box.py` renders the prompt box clip alone: `python3 prompt_box.py out.mp4`. Change `SKILL`, `ASK` and
   `MENU` for another skill. It is a drawn demonstration: do not present it as a recording of a real session.
-- `bash <skill>/styles/white-kinetic/engine/demo.sh` builds the example reel with a silent voice to check the install.
 - Needs bash, Python 3, FFmpeg, `pip install cairosvg numpy pillow` (Pillow with raqm).

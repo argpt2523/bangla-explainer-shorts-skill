@@ -71,23 +71,6 @@ Ask your agent, for example:
 2. You send back the voice (`.wav`) and subtitles (`.srt`). Both can be made with Gemini: generate the voice in [Google AI Studio](https://aistudio.google.com/) (free of charge on the free tier; free-tier input is used to improve Google's products), then upload the `.wav` to Gemini and ask for an SRT file. Timestamps can drift a little; the skill checks them against the voice.
 3. The agent draws new scenes for the topic, times them to the voice, renders, adds sound effects, reviews the frames and gives you the MP4.
 
-## Check your install
-
-This builds the example video with a silent placeholder voice:
-
-```bash
-bash skills/bangla-explainer-shorts/engine/demo.sh
-# without subtitles: SUBTITLES=off bash skills/bangla-explainer-shorts/engine/demo.sh
-```
-
-The video is written to `/tmp/vid-demo/sfx/film.mp4`. With no voice, the sound check reports loudness below target; with a real voice track that goes away.
-
-The white kinetic design has its own check, which builds its example reel to `/tmp/promo-demo/promo.mp4`:
-
-```bash
-bash skills/bangla-explainer-shorts/styles/white-kinetic/engine/demo.sh
-```
-
 ## What is inside
 
 | Path | What it holds |
