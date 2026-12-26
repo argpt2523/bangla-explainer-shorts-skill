@@ -3,6 +3,7 @@
 # needs $PROMO_HOME/{voice.wav,words.json} and setup.sh run once
 set -e
 H="${PROMO_HOME:-/tmp/promo}"; export PROMO_HOME="$H"; P="$1"
+export PYTHONPATH="$(cd "$(dirname "$0")" && pwd)${PYTHONPATH:+:$PYTHONPATH}"   # so a copy of promo.py finds the engine
 rm -f "$H"/out/part_*.mp4
 python3 "$P" sfx
 N=$(nproc); pids=(); for k in $(seq 0 $((N-1))); do python3 "$P" part $k $N & pids+=($!); done; for p in "${pids[@]}"; do wait $p; done

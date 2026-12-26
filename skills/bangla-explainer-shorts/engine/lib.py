@@ -1,10 +1,13 @@
 import os, math, json, functools, random
+from options import subtitles
 import numpy as np
 import cairocffi as cairo
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS, SC = 720, 1280, 30, 1.5
 HOME = os.environ.get('VID_HOME', '/tmp/vid')
+SUBS = subtitles(HOME)
+SPAN = [0.0, 1e9]                                  # start and end of the scene being drawn (set by render.py)
 FD = HOME + '/fonts/'
 FONT = {'bl': FD+'NotoSerifBengali-Black.ttf', 'xb': FD+'NotoSerifBengali-ExtraBold.ttf', 'b': FD+'NotoSerifBengali-Bold.ttf', 'sb': FD+'NotoSerifBengali-SemiBold.ttf'}
 # palette.json is written by palette.py: brand hexes, 11-shade scales and the roles ink / accent / highlight
@@ -86,6 +89,22 @@ def text(c,txt,x,y,size,color=INK,weight='xb',align='c',a=1.0,s=1.0):
     ox={'c':-w/2,'l':-8,'r':-w+8}[align]
     c.set_source_surface(surf,ox,-vc); c.paint_with_alpha(a); c.restore()
 def tw(txt,size,weight='xb'): return (timg(txt,size,WHITE,weight)[1]-16)/2
+
+def _plain(w): return ''.join(ch for ch in w if ch.isalnum() or '\u0981'<=ch<='\u09e3' or ch in '\u200c\u200d')
+
+@functools.lru_cache(maxsize=1024)
+def _echo(txt,a,b):
+    said=[_plain(w['w']) for w in json.load(open(HOME+'/words.json'))['words'] if a-0.5<=w['t0']<b]
+    mine=[x for x in map(_plain,txt.split()) if x]
+    hit=sum(any(m==n or (min(len(m),len(n))>=3 and (m.startswith(n) or n.startswith(m))) for n in said) for m in mine)
+    return bool(mine) and hit*2>=len(mine)
+
+def echoes(txt):
+    "True when subtitles are on and this scene's voice says these words, so writing them again would repeat the subtitle"
+    return SUBS and _echo(txt,SPAN[0],SPAN[1])
+
+def headline(c,txt,y,t,t0,size=52,bg_=None,fg=WHITE,x=360):
+    if not echoes(txt): pill(c,txt,x,y,size,bg_ or INK,fg,s=pop(t,t0,0.34),pad=32)
 
 def pill(c,txt,x,y,size=30,bg=WHITE,fg=INK,s=1.0,a=1.0,pad=26,w=None,sh=0.2):
     if s<=0.01 or a<=0.01: return

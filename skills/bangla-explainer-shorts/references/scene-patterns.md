@@ -17,7 +17,8 @@ Each video mixes these. Look at the frame, then the code. "example" = function i
 
 ## Habits that made them work
 - One clear idea on screen at a time, big, centred, with air around it.
-- The headline changes with the sentence and says the key words, not the whole sentence.
+- Without subtitles the headline changes with the sentence and says the key words, not the whole sentence.
+- With subtitles the caption already says the words: a headline adds something else (a number, a name, a label) or is left out.
 - Characters and objects are drawn specifically for the topic, with outlines or shading, not stick figures.
 - Elements enter as their word is spoken (T(line, k)).
 - The previous scene is left by a transition, never by everything vanishing.

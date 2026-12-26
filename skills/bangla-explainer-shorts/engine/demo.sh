@@ -1,7 +1,8 @@
 #!/bin/bash
-# build the example video (with a silent placeholder voice) to check the install. usage: bash engine/demo.sh
+# build the example video (with a silent placeholder voice) to check the install. usage: [SUBTITLES=on|off] bash engine/demo.sh
 set -e
 E="$(cd "$(dirname "$0")" && pwd)"; K="$E/.."; export VID_HOME="${VID_HOME:-/tmp/vid-demo}"
+export SUBTITLES="${SUBTITLES:-on}"
 bash "$E/setup.sh"
 cp "$K"/example-window/project/*.py "$VID_HOME/project/"
 cp "$K/example-window/words.json" "$VID_HOME/"; cp "$K/example-window/voice.srt" "$VID_HOME/"

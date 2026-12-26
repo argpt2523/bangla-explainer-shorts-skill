@@ -186,6 +186,8 @@ def s_quiz(c,t):
         x=(i*181)%720; y=1320-((t*(34+i%5*12)+i*131)%1420)
         text(c,'?',x,y,40+(i%4)*17,AM[600],'bl',a=0.16)
     headline(c,'কুইজ!',115,t,T(5,0)-0.1,60,RA[600])
+    if echoes('কুইজ!') and t<first:      # the headline is left out (the subtitle says it), so fill the wait with a big mark
+        with At(c,360,540,pop(t,T(5,0)-0.1,0.4)): disc(c,0,0,170,WHITE); text(c,'?',0,0,220,RA[600],'bl')
     with At(c,360,240,pop(t,first,0.4)):
         card(c,-312,-66,624,132,44); text(c,'প্রথম ফাটল কোথায়?',0,0,50,INK,'bl')
     for i,(lab,t0) in enumerate((('যাত্রীর জানালা',o1),('ছাদের অ্যান্টেনার জানালা',o2))):

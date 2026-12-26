@@ -6,7 +6,7 @@ timings are this channel's own.
 ## One-line description (paste this to brief anyone)
 "9:16 Bangla 2D motion-graphics explainer in a light Flat 2.0 (semi-flat) vector illustration style, with pill-shaped
 headline labels, rounded cards with soft drop shadows, word-by-word highlighted (karaoke-style) captions with an active-word
-box, iris / push / zoom transitions, ease-out and back-overshoot animation, quiz-with-countdown beats and CC0
+box (when subtitles are on), iris / push / zoom transitions, ease-out and back-overshoot animation, quiz-with-countdown beats and CC0
 sound design at -14 LUFS."
 
 | Part | Name | Note |

@@ -110,5 +110,3 @@ def glow(c,x,y,r,a=1.0,col=None):
     g.add_color_stop_rgba(0,*rgb(col or RA[500],0.85*a)); g.add_color_stop_rgba(1,*rgb(col or RA[500],0))
     c.set_source(g); c.arc(x,y,r,0,TAU); c.fill()
 
-def headline(c,txt,y,t,t0,size=52,bg_=None,fg=WHITE,x=360):
-    pill(c,txt,x,y,size,bg_ or INK,fg,s=pop(t,t0,0.34),pad=32)

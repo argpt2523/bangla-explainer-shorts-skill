@@ -13,7 +13,7 @@ The MIT license in `LICENSE` covers this repository's own files. These parts kee
 | [Music Jingles](https://kenney.nl/assets/music-jingles) | `skills/bangla-explainer-shorts/assets/sfx/music-jingles.flac` | Kenney | CC0 1.0 (`music-jingles.txt`) | included |
 | [Wierd Whooshes](https://opengameart.org/content/wierd-whooshes), cut into 11 files | `skills/bangla-explainer-shorts/assets/sfx/weird-whooshes.flac` | bosslevelaudio | CC0 1.0, one of the licences the source offers (`weird-whooshes.txt`) | included |
 | [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) | `skills/bangla-explainer-shorts/assets/sfx/water-splash.flac` | rubberduck | CC0 1.0 (`water-splash.txt`) | included |
-| Hind Siliguri and Inter fonts | `skills/bangla-explainer-shorts/styles/light-kinetic/engine/fonts/` | Indian Type Foundry; The Inter Project Authors | SIL OFL 1.1 (in the same folder) | included |
-| GitHub mark (from `@primer/octicons`), Claude and Gemini icons (from `simple-icons`) | `skills/bangla-explainer-shorts/styles/light-kinetic/engine/icons/` | GitHub, Inc.; Anthropic; Google | trademarks of their owners; used only to name the products, no endorsement implied | included |
+| Hind Siliguri and Inter fonts | `skills/bangla-explainer-shorts/styles/white-kinetic/engine/fonts/` | Indian Type Foundry; The Inter Project Authors | SIL OFL 1.1 (in the same folder) | included |
+| GitHub mark (from `@primer/octicons`), Claude and Gemini icons (from `simple-icons`) | `skills/bangla-explainer-shorts/styles/white-kinetic/engine/icons/` | GitHub, Inc.; Anthropic; Google | trademarks of their owners; used only to name the products, no endorsement implied | included |
 
 Python packages (cairocffi, numpy, Pillow, cairosvg) and FFmpeg are installed by you and keep their own licenses.

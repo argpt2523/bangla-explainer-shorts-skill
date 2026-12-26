@@ -1,5 +1,6 @@
 import sys, os, subprocess, re
 HOME=os.environ.get('VID_HOME','/tmp/vid'); sys.path.insert(0,HOME+'/project')
+import lib
 from lib import *
 from timing import D
 from scenes import SCENES, DUR
@@ -64,6 +65,8 @@ def draw_scene(c,i,t):
     c.save()
     a=SCENES[i][0]; b=SCENES[i+1][0] if i+1<len(SCENES) else DUR
     z=1.0+0.025*prog(t,a,b-a)
+    lib.SPAN[:]=[a,b]
+    if not SUBS: c.translate(360,630); c.scale(1.05,1.05); c.translate(-360,-540)   # no subtitle: centre the scene in the whole frame
     c.translate(360,600); c.scale(z,z); c.translate(-360,-600)
     SCENES[i][1](c,t); c.restore()
 def frame(c,t):
@@ -87,7 +90,7 @@ def frame(c,t):
             c.save(); c.translate(360,600); c.scale(1+1.6*p,1+1.6*p); c.translate(-360,-600); draw_scene(c,i-1,t); c.restore()
             c.push_group(); c.save(); c.translate(360,600); c.scale(0.6+0.4*p,0.6+0.4*p); c.translate(-360,-600); draw_scene(c,i,t); c.restore(); c.pop_group_to_source(); c.paint_with_alpha(clamp(p*1.4))
     else: draw_scene(c,i,t)
-    subs(c,t)
+    if SUBS: subs(c,t)
     box(c,0,0,720,8,0,INK,0.12); box(c,0,0,720*clamp(t/DUR),8,0,ACC[500])
     c.restore()
 def render(t,surf):

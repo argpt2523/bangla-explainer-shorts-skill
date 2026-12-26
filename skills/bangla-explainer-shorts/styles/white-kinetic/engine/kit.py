@@ -1,6 +1,9 @@
 import io, math, os, random, re
 from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops
+import sys
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'engine'))
+from options import subtitles
 
 W, H = 1080, 1920
 HERE = os.path.dirname(os.path.abspath(__file__))

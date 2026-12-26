@@ -8,6 +8,7 @@ from kit import *
 from motion import Scene, push
 import prompt_box as pb
 import sound
+from captions import SUBS, kinetic, phase, place
 
 CUT = 0.0
 FPS, DUR = 30, 52.2 - CUT
@@ -684,8 +685,8 @@ cue(T(10, 10) - .05, 'confirmation_002', -9)
 live(s10, lambda im, d, t: mac_click(im, t, TYPE_AT + .15, CLICK, (640, 1720), (920, 1476)) if t < CLICK + .7 else None)
 
 # ---------- kinetic text
-def ph(line, rows, bold=(), upto=None):
-    return (T(line, rows[0][0]) - .08, line, rows, set(bold))
+def ph(line, rows, bold=()):
+    return phase(L, line, rows, bold)
 
 
 PHASES = [
@@ -703,32 +704,6 @@ PHASES = [
 ]
 
 
-def kinetic(img, t):
-    cur = None
-    for p in PHASES:
-        if t >= p[0]:
-            cur = p
-    if not cur:
-        return
-    at0, line, rows, bold = cur
-    y = 250
-    for row in rows:
-        items = []
-        for k in row:
-            w = L[line][k]['w'].rstrip(',।')
-            size, wt = (86, 700) if k in bold else (64, 500)
-            items.append((w, size, wt, L[line][k]['t0']))
-        big = max(s for _, s, _, _ in items)
-        y += int(big * 1.22)
-        total = sum(width(w, s, wt) for w, s, wt, _ in items) + 18 * (len(items) - 1)
-        x = 540 - total / 2
-        for w, s, wt, at in items:
-            p = ease((t - at + .1) / .24) if not (line == 1 and row is rows[0]) else max(.55, ease((t - at + .1) / .24))
-            fill = tuple(int(a + (b - a) * p) for a, b in zip(FAINT, INK))
-            text(img, x, y + (1 - p) * s * .45, w, s, wt, fill, alpha=p)
-            x += width(w, s, wt) + 18
-
-
 SECTIONS = [(0, s1), (3.85, s2), (8.9, s3), (12.95, 'pb'), (17.4, s5), (20.6, s6), (27.95, s7a), (31.45, s7b), (34.35, s8), (39.8, 'show'), (C0_, s10a), (C1_, s10)]
 TRANS = ['flash', 'push', 'flash', 'push', 'flash', 'push', 'flash', 'push', 'flash', 'flash', 'push']
 for i, ((st, _), kind) in enumerate(zip(SECTIONS[1:], TRANS)):
@@ -736,15 +711,31 @@ for i, ((st, _), kind) in enumerate(zip(SECTIONS[1:], TRANS)):
 
 
 DY = {3: 160, 5: 80, 7: 150, 8: 120}
+def grow(t, at, a, b):
+    """Extent a until time at, then eased to b."""
+    w = ease((t - at + .1) / .5)
+    return a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w
+
+
+# (top, bottom) of what is on screen in sections drawn live, where add() alone does not show the size
+EXTENT = {
+    2: lambda t: grow(t, T(3, 5), (900, 1730), (590, 1730)),
+    3: lambda t: grow(t, S4 + pb.T_PICK, grow(t, S4 + pb.T_MENU, (470, 1100), (470, 1520)), (470, 1170)),
+    5: lambda t: grow(t, T(6, 7), (640, 1080), grow(t, T(6, 15), (640, 1370), (640, 1590))),
+    9: lambda t: (520, 1760) if t < B1 else (600, 1740),
+}
 
 
 def visual(i, t):
     base = raw(i, t)
-    if i not in DY:
-        return base
-    out = canvas()
-    out.paste(base, (0, DY[i]))
-    return out
+    s = SECTIONS[i][1]
+    if i in EXTENT:
+        ext = EXTENT[i](t)
+    elif isinstance(s, Scene):
+        ext = s.extent(t - SECTIONS[i][0])
+    else:
+        ext = (300, 1600)
+    return place(base, ext, DY.get(i, 0))
 
 
 def raw(i, t):
@@ -770,11 +761,11 @@ def frame(t):
         p = None
     if p is None:
         img = visual(i, t)
-        kinetic(img, t)
+        kinetic(img, t, L, PHASES)
     else:
         a, b = visual(i, min(t, SECTIONS[j][0] - .001)), visual(j, max(t, SECTIONS[j][0]))
-        kinetic(a, SECTIONS[j][0] - .1)
-        kinetic(b, max(t, SECTIONS[j][0]))
+        kinetic(a, SECTIONS[j][0] - .1, L, PHASES)
+        kinetic(b, max(t, SECTIONS[j][0]), L, PHASES)
         if TRANS[j - 1] == 'push':
             img = push(a, b, p)
         else:

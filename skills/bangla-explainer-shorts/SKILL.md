@@ -1,6 +1,6 @@
 ---
 name: bangla-explainer-shorts
-description: 'Make Bangla short videos (9:16) in one of two tested designs, asking which one first: an explainer (2D flat motion graphics, word-highlight captions, quiz beat) or a light kinetic promo reel for a tool, repo or product (large moving text, animated prompt box, cursor clicks), both with CC0 sound design. Use whenever the user gives a video topic or asks for a short, explainer video, promo, launch or showcase video, reel, "ভিডিও বানান", "শর্ট ভিডিও", "স্ক্রিপ্ট দিন", or sends a voice .wav and SRT for such a video, even if they do not name this skill.'
+description: 'Make Bangla short videos (9:16) in one of two designs, কার্টুন এক্সপ্লেইনার (cartoon explainer: illustrated 2D scenes, quiz beat) or হোয়াইট কাইনেটিক (white kinetic: large moving words, cards, prompt box, cursor clicks), with subtitles or without, asking both choices first, with CC0 sound design. Use whenever the user gives a video topic or asks for a short, explainer video, promo, launch or showcase video, reel, "ভিডিও বানান", "শর্ট ভিডিও", "স্ক্রিপ্ট দিন", or sends a voice .wav and SRT for such a video, even if they do not name this skill.'
 license: MIT
 ---
 
@@ -13,25 +13,40 @@ Unicae Games Keyboard Soundpack #1, bosslevelaudio's Wierd Whooshes and rubberdu
 make one with code, never download a substitute. The engines stop with an error on any other name. If a type you need
 is not in these packs, leave that moment silent, tell the user which type is missing and ask for another zip.
 
-## First: which design?
-This skill has two designs. Before researching or writing anything, find out which one the user wants.
-- If they already named it ("explainer", "promo", "kinetic", "like the airplane window video"), do not ask.
-- Otherwise ask with the AskUserQuestion tool (one question, two options). If the tool is not available, ask the same
-  question as plain text with the two options numbered, and wait.
-  - Question: কোন ডিজাইনে ভিডিও বানাব?
-  - এক্সপ্লেইনার: 2D মোশন গ্রাফিক্স, শব্দে শব্দে ক্যাপশন, মাঝখানে কুইজ। কোনো বিষয় বোঝানোর জন্য।
-  - লাইট কাইনেটিক: বড় চলন্ত লেখা, কার্ড, প্রম্পট বক্স। কোনো টুল, রেপো বা প্রোডাক্টের প্রোমোর জন্য।
+## First: two questions
+Before researching or writing anything, settle two choices. Skip any the user has already stated, and do not ask either
+one again later for the same video.
 
-**Explainer**: follow the rest of this file.
-**Light kinetic**: follow `styles/light-kinetic/STYLE.md` and nothing from the explainer workflow below; the rules in
-`references/user-rules.md` about colour (no purple, light mood), sound and self-review apply to both.
+Ask with the AskUserQuestion tool, both in one call. If the tool is not available, ask the same questions as plain text
+with numbered options, and wait.
 
-# Explainer design
+1. কোন ডিজাইনে ভিডিও বানাব?
+   - **কার্টুন এক্সপ্লেইনার**: আঁকা 2D সিন, কার্ড আর কুইজ। কোনো বিষয় বোঝানোর জন্য।
+   - **হোয়াইট কাইনেটিক**: সাদা ব্যাকগ্রাউন্ড, বড় চলন্ত লেখা, কার্ড, প্রম্পট বক্স। কোনো টুল, রেপো বা প্রোডাক্টের প্রোমোর জন্য।
+2. সাবটাইটেল থাকবে?
+   - **সাবটাইটেল সহ**: ভয়েসের কথাগুলো স্ক্রিনে লেখা হয়ে আসবে।
+   - **সাবটাইটেল ছাড়া**: ভয়েসের কথা লেখা হবে না, সিন পুরো ফ্রেমের মাঝখানে সাজবে।
+
+**কার্টুন এক্সপ্লেইনার** (cartoon explainer): follow the rest of this file.
+**হোয়াইট কাইনেটিক** (white kinetic): follow `styles/white-kinetic/STYLE.md` and nothing from the cartoon explainer
+workflow below; the rules in `references/user-rules.md` about colour (no purple, light mood), sound and self-review
+apply to both.
+
+The subtitle choice is passed to the engine as `SUBTITLES=on` or `SUBTITLES=off` when running `setup.sh`:
+
+| | সাবটাইটেল সহ (`on`) | সাবটাইটেল ছাড়া (`off`) |
+|---|---|---|
+| কার্টুন এক্সপ্লেইনার | word-highlight caption pill at the bottom; a headline that only repeats the scene's spoken words is left out | no caption; headlines shown; each scene is moved to the middle of the full frame |
+| হোয়াইট কাইনেটিক | the spoken words appear as large moving text in the upper third (this design has no second bottom caption) | no spoken words on screen; what each scene shows is centred in the frame |
+
+The voice `.wav` and the SRT are needed with either choice, because every animation is timed from them.
+
+# Cartoon explainer design (কার্টুন এক্সপ্লেইনার)
 
 The engine that made the delivered videos is in `engine/`, one complete video as working code is in `example-window/`,
 stills of real videos made with it are in `assets/frames/`.
 Reuse them. `<skill>` below means the folder that holds this file. A new video is new scenes and new drawings on the
-same engine; subtitles, transitions, easing, audio chain and review stay as they are. That is what keeps quality the
+same engine; the subtitle style, transitions, easing, audio chain and review stay as they are. That is what keeps quality the
 same from chat to chat.
 
 Talk to the user in Bangla script (no Banglish) unless they write in another language or ask for one. Code stays in English.
@@ -60,7 +75,7 @@ Talk to the user in Bangla script (no Banglish) unless they write in another lan
 ### 2. Set up
 ```bash
 export VID_HOME=/tmp/vid          # a new folder per video
-bash <skill>/engine/setup.sh      # fonts, real-sfx (bundled copy in vendor/ if present, else needs network once), splits the nine sound packs
+SUBTITLES=on bash <skill>/engine/setup.sh   # or off, as the user chose; fonts, real-sfx (bundled copy in vendor/ if present, else needs network once), splits the nine sound packs
 cp <voice>.wav $VID_HOME/voice.wav ; cp <subtitles>.srt $VID_HOME/voice.srt   # write SRT pasted in chat to this file
 ```
 Needs bash, git, python3, ffmpeg, and pip packages cairocffi, numpy, pillow (with raqm, for Bengali shaping).
@@ -89,7 +104,11 @@ Write `$VID_HOME/project/{scenes.py, art.py}`; start by copying the example's an
 - One scene per script block (9 to 10 per video), and inside it something visibly changes every 1.5 to 2.5 s.
 - Draw this topic's objects anew in `art.py` with cairo vector shapes. `engine/fx.py` and `helpers.py` hold the shared
   parts (background, clouds, headline pill, glow, crack draw-on, arrow, cross, check, badge).
-- Keep everything that matters between y≈80 and y≈1000 (of 1280 logical); the subtitle sits at y=1096.
+- Keep everything that matters between y≈80 and y≈1000 (of 1280 logical) with either subtitle choice. With subtitles the
+  caption sits at y=1096; without, the engine moves the scene down to the middle of the frame by itself.
+- Write headlines with `headline()` from `lib.py` (do not define your own). With subtitles on it leaves out a headline
+  that only repeats words spoken in that scene, so a headline must add something (a number, a name, a short label), and
+  no scene may depend on a headline to avoid being empty. Do not write the narration as other on-screen text either.
 - Stills: `PYTHONPATH=.:$VID_HOME/project VID_HOME=$VID_HOME python3 render.py still 1.0 7.5 22`. Look at them before
   the full render.
 
@@ -104,10 +123,11 @@ bash <skill>/engine/sfx.sh        # mixes with real-sfx, -14 LUFS, then critique
 `python3 <skill>/engine/sheet.py $VID_HOME/sfx/film.mp4 /tmp/review 1.0`, then open **every** sheet. Also open
 full-size frames of the hook, the quiz, each transition midpoint and the ending. Checklist:
 - Each frame matches what is being said at that second.
-- No text clipped, overlapping, tiny, or covered by another element; nothing behind the subtitle.
+- No text clipped, overlapping, tiny, or covered by another element; nothing behind the subtitle; no words written twice (headline and caption).
+- Without subtitles: no spoken words as captions, and no empty band at the bottom or crowding at the edges.
 - Hands and fingers correct wherever drawn (or not drawn); faces and bodies not generic.
 - No purple, no dark scene, no empty or frozen stretch, no leftover element from the previous scene.
-- Subtitle words highlight in step with the voice.
+- With subtitles: the words highlight in step with the voice.
 - SFX critique says PASS (every axis 8 or more); each sound suits its picture.
 - Duration, 1080x1920, 30 fps, about -14 LUFS (`ffprobe`, cue report).
 Fix and re-render until clean. Then send the MP4 with 2 or 3 short Bangla lines: length, anything you changed, and that
@@ -122,7 +142,7 @@ After delivery add the new palette to `references/used-palettes.md` or project m
 | Progress bar | 8 px at the very top, accent 500 over 12% ink track |
 | Headline | full-round pill, ink or accent fill, white text 40 to 72 px, soft shadow, pops with back ease 0.34 s |
 | Cards | white, radius 30 to 52, soft blurred shadow offset down |
-| Subtitle pill | centre y=1096, height 72, radius 22, ink 950 at 93% opacity, soft shadow |
+| Subtitle pill (subtitles on) | centre y=1096, height 72, radius 22, ink 950 at 93% opacity, soft shadow |
 | Subtitle text | 40 px ExtraBold, at most 4 words from one SRT line, split at punctuation, max width 640, gap 13 |
 | Current word | ink text on a highlight-400 box (height 54, radius 12), box pops 0.85 to 1 in 0.14 s |
 | Spoken / upcoming words | white / white at 48% |

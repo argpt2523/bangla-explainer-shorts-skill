@@ -18,6 +18,16 @@ class Scene:
         if sound:
             self.sfx.append((at, sound, gain))
 
+    def extent(self, t):
+        """(top, bottom) of what add() has put on screen by scene time t, growing smoothly as things arrive."""
+        order = sorted(self.layers, key=lambda x: x[2])
+        top, bottom = order[0][1][1], order[0][1][3]
+        for _, b, at, *_ in order[1:]:
+            w = ease((t - at + .1) / .5)
+            top += (min(top, b[1]) - top) * w
+            bottom += (max(bottom, b[3]) - bottom) * w
+        return top, bottom
+
     def live(self, fn):
         self.dyn.append(fn)
 

@@ -3,6 +3,10 @@
 set -e
 K="$(cd "$(dirname "$0")/.." && pwd)"; H="${VID_HOME:-/tmp/vid}"
 mkdir -p "$H"/{project,out,sfx,sfxwav,fonts,kit}
+case "${SUBTITLES:-}" in
+  on|off) echo "$SUBTITLES" > "$H/subtitles.txt" ;;
+  *) [ -f "$H/subtitles.txt" ] && [ -z "${SUBTITLES:-}" ] || { echo "ask the user: with subtitles or without? then: SUBTITLES=on|off bash setup.sh"; exit 1; } ;;
+esac
 command -v ffmpeg >/dev/null || { echo "ffmpeg is missing"; exit 1; }
 python3 -c "import cairocffi, numpy, PIL" 2>/dev/null || pip install cairocffi numpy pillow
 python3 -c "from PIL import features; assert features.check('raqm'), 'Pillow without raqm: Bengali shaping would break'"
