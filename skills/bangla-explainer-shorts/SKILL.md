@@ -1,6 +1,6 @@
 ---
 name: bangla-explainer-shorts
-description: Make Bangla short videos (9:16) in one of two tested designs, asking which one first: an explainer (2D flat motion graphics, word-highlight captions, quiz beat) or a light kinetic promo reel for a tool, repo or product (large moving text, animated prompt box, cursor clicks), both with CC0 sound design. Use whenever the user gives a video topic or asks for a short, explainer video, promo, launch or showcase video, reel, "ভিডিও বানান", "শর্ট ভিডিও", "স্ক্রিপ্ট দিন", or sends a voice .wav and SRT for such a video, even if they do not name this skill.
+description: 'Make Bangla short videos (9:16) in one of two tested designs, asking which one first: an explainer (2D flat motion graphics, word-highlight captions, quiz beat) or a light kinetic promo reel for a tool, repo or product (large moving text, animated prompt box, cursor clicks), both with CC0 sound design. Use whenever the user gives a video topic or asks for a short, explainer video, promo, launch or showcase video, reel, "ভিডিও বানান", "শর্ট ভিডিও", "স্ক্রিপ্ট দিন", or sends a voice .wav and SRT for such a video, even if they do not name this skill.'
 license: MIT
 ---
 
